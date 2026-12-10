@@ -16,9 +16,9 @@ const links = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: FaChartLine },
   { to: '/admin/products', label: 'Products', icon: FaBoxOpen },
   { to: '/admin/orders', label: 'Orders', icon: FaReceipt },
-  { to: '/admin/analytics', label: 'Analytics', icon: FaChartPie },
+  // { to: '/admin/analytics', label: 'Analytics', icon: FaChartPie },
   { to: '/admin/downloads', label: 'Downloads', icon: FaDownload },
-  { to: '/admin/messages', label: 'Messages', icon: FaEnvelope },
+  // { to: '/admin/messages', label: 'Messages', icon: FaEnvelope },
   { to: '/admin/settings', label: 'Settings', icon: FaCog }
 ];
 
@@ -36,7 +36,7 @@ export default function AdminSidebar({ open, onClose, onLogout, username }) {
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
           <BrandMark className="h-10 w-10" />
           <div>
-            <p className="font-display text-lg">Bright Minds</p>
+            <p className="font-display text-lg leading-tight">Preethi's Playful Mind</p>
             <p className="text-xs text-slate-400">Admin</p>
           </div>
         </div>

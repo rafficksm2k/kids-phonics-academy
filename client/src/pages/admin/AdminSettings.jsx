@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
 import { adminApi } from '../../api/admin';
 import FileDropzone from '../../admin/FileDropzone';
+import { useAdminAuth } from '../../admin/AdminAuthContext';
 
 export default function AdminSettings() {
+  const { user, applySession } = useAdminAuth();
+  const [loginForm, setLoginForm] = useState({
+    currentPassword: '',
+    username: '',
+    password: '',
+    confirmPassword: ''
+  });
+  const [loginStatus, setLoginStatus] = useState('');
+  const [loginError, setLoginError] = useState('');
   const [form, setForm] = useState({
-    academyName: 'Bright Minds Academy',
+    academyName: "Preethi's Playful Mind",
     contactEmail: '',
     phoneNumber: '',
     facebookUrl: '',
@@ -20,6 +30,39 @@ export default function AdminSettings() {
   useEffect(() => {
     adminApi.settings().then((data) => setForm((current) => ({ ...current, ...data }))).catch((err) => setError(err.message));
   }, []);
+
+  useEffect(() => {
+    if (user?.username) {
+      setLoginForm((current) => ({ ...current, username: user.username }));
+    }
+  }, [user]);
+
+  async function onSaveLogin(event) {
+    event.preventDefault();
+    setLoginStatus('');
+    setLoginError('');
+    if (loginForm.password !== loginForm.confirmPassword) {
+      setLoginError('New password and confirmation do not match');
+      return;
+    }
+    try {
+      const result = await adminApi.updateCredentials({
+        currentPassword: loginForm.currentPassword,
+        username: loginForm.username,
+        password: loginForm.password
+      });
+      applySession(result.username, result.token);
+      setLoginForm({
+        currentPassword: '',
+        username: result.username,
+        password: '',
+        confirmPassword: ''
+      });
+      setLoginStatus('Admin username and password updated. Use the new login next time.');
+    } catch (err) {
+      setLoginError(err.message);
+    }
+  }
 
   async function upload(kind, file) {
     setUploading(kind);
@@ -47,8 +90,43 @@ export default function AdminSettings() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto max-w-3xl space-y-4 rounded-2xl bg-white p-6 shadow">
-      <h1 className="font-display text-3xl">Website Settings</h1>
+    <div className="mx-auto max-w-3xl space-y-6">
+    <form onSubmit={onSaveLogin} className="space-y-4 rounded-2xl bg-white p-6 shadow">
+      <h1 className="font-display text-3xl">Admin login</h1>
+      <p className="text-sm text-slate-500">
+        The password in MongoDB stays hashed. Set a new username and password here — do not paste a plain password into the database.
+      </p>
+      <Field
+        label="Current password"
+        type="password"
+        value={loginForm.currentPassword}
+        onChange={(v) => setLoginForm({ ...loginForm, currentPassword: v })}
+      />
+      <Field
+        label="New username"
+        value={loginForm.username}
+        onChange={(v) => setLoginForm({ ...loginForm, username: v })}
+      />
+      <Field
+        label="New password"
+        type="password"
+        value={loginForm.password}
+        onChange={(v) => setLoginForm({ ...loginForm, password: v })}
+      />
+      <Field
+        label="Confirm new password"
+        type="password"
+        value={loginForm.confirmPassword}
+        onChange={(v) => setLoginForm({ ...loginForm, confirmPassword: v })}
+      />
+      {loginError ? <p className="font-bold text-red-600">{loginError}</p> : null}
+      {loginStatus ? <p className="font-bold text-green-700">{loginStatus}</p> : null}
+      <button className="rounded-xl bg-slate-900 px-5 py-2 font-extrabold text-white" type="submit">
+        Update login
+      </button>
+    </form>
+    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl bg-white p-6 shadow">
+      <h2 className="font-display text-3xl">Website Settings</h2>
       <Field label="Academy Name" value={form.academyName} onChange={(v) => setForm({ ...form, academyName: v })} />
       <Field label="Contact Email" value={form.contactEmail} onChange={(v) => setForm({ ...form, contactEmail: v })} />
       <Field label="Phone Number" value={form.phoneNumber} onChange={(v) => setForm({ ...form, phoneNumber: v })} />
@@ -64,14 +142,15 @@ export default function AdminSettings() {
       {status ? <p className="font-bold text-green-700">{status}</p> : null}
       <button className="rounded-xl bg-sky px-5 py-2 font-extrabold text-white" type="submit">Save settings</button>
     </form>
+    </div>
   );
 }
 
-function Field({ label, value, onChange }) {
+function Field({ label, value, onChange, type = 'text' }) {
   return (
     <label className="block text-sm font-bold">
       {label}
-      <input className="mt-1 w-full rounded-xl border px-3 py-2" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input className="mt-1 w-full rounded-xl border px-3 py-2" type={type} value={value} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
 }

@@ -14,7 +14,11 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isDev: (process.env.NODE_ENV || 'development') !== 'production',
   port: Number(process.env.PORT) || 5000,
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: (process.env.CLIENT_URL || 'http://localhost:5173').split(',')[0].trim(),
+  clientOrigins: (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   mongoUri: process.env.MONGODB_URI || '',
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
   adminApiKey: process.env.ADMIN_API_KEY || '',
@@ -36,7 +40,7 @@ export const env = {
     pass: process.env.SMTP_PASS || ''
   },
   adminEmail: process.env.ADMIN_EMAIL || 'admin@example.com',
-  contactFrom: process.env.CONTACT_FROM_EMAIL || 'Bright Minds Academy <noreply@example.com>',
+  contactFrom: process.env.CONTACT_FROM_EMAIL || "Preethi's Playful Mind <noreply@example.com>",
   facebookUrl: process.env.FACEBOOK_URL || '',
   instagramUrl: process.env.INSTAGRAM_URL || '',
   contactEmail: process.env.CONTACT_EMAIL || process.env.ADMIN_EMAIL || '',

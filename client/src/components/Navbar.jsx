@@ -20,7 +20,7 @@ export default function Navbar() {
             <BrandMark />
           )}
           <div>
-            <p className="font-display text-xl font-bold text-sky-700">{settings.academyName || 'Bright Minds Academy'}</p>
+            <p className="font-display text-xl font-bold text-sky-700">{settings.academyName || "Preethi's Playful Mind"}</p>
             <p className="text-xs font-semibold text-mango">Think, focus, grow</p>
           </div>
         </Link>

@@ -27,7 +27,7 @@ export default function AdminLayout() {
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b bg-white px-4 py-3 lg:px-8">
           <AdminMenuButton onClick={() => setOpen(true)} />
-          <p className="font-display text-lg text-slate-700">Bright Minds Academy</p>
+          <p className="font-display text-lg text-slate-700">Preethi's Playful Mind</p>
         </header>
         <div className="flex-1 overflow-auto p-4 lg:p-8">
           <Outlet />

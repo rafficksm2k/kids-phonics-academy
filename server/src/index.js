@@ -19,7 +19,18 @@ const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || env.clientOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error(`CORS blocked for origin ${origin}`));
+    },
+    credentials: true
+  })
+);
 app.use(morgan('dev'));
 app.use(
   rateLimit({
@@ -53,7 +64,7 @@ app.use(errorHandler);
 connectDb()
   .then(async () => {
     await bootstrapAdmin();
-    app.listen(env.port, () => {
+    app.listen(env.port, '0.0.0.0', () => {
       console.log(`API listening on port ${env.port}`);
     });
   })

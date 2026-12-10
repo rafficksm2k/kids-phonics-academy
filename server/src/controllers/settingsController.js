@@ -49,7 +49,7 @@ function toPublicSettings(doc) {
   const contactEmail = doc.contactEmail || env.contactEmail || '';
   const phoneNumber = doc.phoneNumber || env.phoneNumber || '';
   return {
-    academyName: doc.academyName || 'Bright Minds Academy',
+    academyName: doc.academyName || "Preethi's Playful Mind",
     footerText:
       doc.footerText ||
       'Playful PDF workbooks for brain training, memory activities, concentration exercises and cognitive development.',

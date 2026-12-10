@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { login, me } from '../controllers/adminAuthController.js';
+import { login, me, updateCredentials } from '../controllers/adminAuthController.js';
 import { getDashboard } from '../controllers/adminDashboardController.js';
 import {
   listAdminProducts,
@@ -26,6 +26,7 @@ const loginLimiter = rateLimit({
 
 router.post('/login', loginLimiter, login);
 router.get('/me', requireAdminAuth, me);
+router.put('/credentials', requireAdminAuth, updateCredentials);
 router.get('/dashboard', requireAdminAuth, getDashboard);
 router.get('/products', requireAdminAuth, listAdminProducts);
 router.get('/products/:id', requireAdminAuth, getAdminProduct);

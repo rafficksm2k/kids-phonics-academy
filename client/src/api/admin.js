@@ -10,7 +10,7 @@ export function setAdminToken(token) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
-async function adminRequest(path, options = {}) {
+async function adminRequest(path, options = {}, attempt = 1) {
   const headers = { ...(options.headers || {}) };
   const token = getAdminToken();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -18,10 +18,21 @@ async function adminRequest(path, options = {}) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`${API_URL}/admin${path}`, { ...options, headers });
+  let response;
+  try {
+    response = await fetch(`${API_URL}/admin${path}`, { ...options, headers });
+  } catch (error) {
+    if (attempt === 1 && path === '/login') {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return adminRequest(path, options, 2);
+    }
+    throw error;
+  }
   const data = await response.json().catch(() => ({}));
   if (response.status === 401) {
-    setAdminToken('');
+    if (!path.startsWith('/credentials')) {
+      setAdminToken('');
+    }
     const error = new Error(data.message || 'Admin session expired');
     error.status = 401;
     throw error;
@@ -36,6 +47,8 @@ export const adminApi = {
   login: (body) =>
     adminRequest('/login', { method: 'POST', body: JSON.stringify(body) }),
   me: () => adminRequest('/me'),
+  updateCredentials: (body) =>
+    adminRequest('/credentials', { method: 'PUT', body: JSON.stringify(body) }),
   dashboard: () => adminRequest('/dashboard'),
   products: (params = {}) => adminRequest(`/products?${new URLSearchParams(params)}`),
   product: (id) => adminRequest(`/products/${id}`),

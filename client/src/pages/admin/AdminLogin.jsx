@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import BrandMark from '../../components/BrandMark';
 import { useAdminAuth } from '../../admin/AdminAuthContext';
@@ -11,6 +11,11 @@ export default function AdminLogin() {
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_URL || '/api';
+    fetch(`${apiUrl}/health`).catch(() => {});
+  }, []);
 
   if (ready && user) {
     return <Navigate to={location.state?.from || '/admin/dashboard'} replace />;
@@ -37,7 +42,7 @@ export default function AdminLogin() {
           <BrandMark />
           <div>
             <p className="font-display text-2xl text-slate-800">Admin login</p>
-            <p className="text-sm text-slate-500">Bright Minds Academy</p>
+            <p className="text-sm text-slate-500">Preethi's Playful Mind</p>
           </div>
         </div>
         <label className="block text-sm font-bold">

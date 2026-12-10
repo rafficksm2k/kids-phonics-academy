@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  academyName: 'Bright Minds Academy',
+  academyName: "Preethi's Playful Mind",
   footerText:
     'Playful PDF workbooks for brain training, memory activities, concentration exercises and cognitive development.',
   logoUrl: '',

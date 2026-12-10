@@ -1,4 +1,4 @@
-# Bright Minds Academy
+# Preethi's Playful Mind
 
 Production-ready full-stack app for selling playful PDF workbooks for brain gym, cognitive development and phonics.
 

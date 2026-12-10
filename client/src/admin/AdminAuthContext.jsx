@@ -32,6 +32,10 @@ export function AdminAuthProvider({ children }) {
         setAdminToken(result.token);
         setUser({ username: result.username, role: 'admin' });
       },
+      applySession(username, token) {
+        if (token) setAdminToken(token);
+        setUser({ username, role: 'admin' });
+      },
       logout() {
         setAdminToken('');
         setUser(null);
