@@ -10,14 +10,27 @@ import paymentRoutes from './routes/paymentRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import downloadRoutes from './routes/downloadRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import { stripeWebhook } from './controllers/paymentController.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { bootstrapAdmin } from './utils/bootstrapAdmin.js';
 
 const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || env.clientOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error(`CORS blocked for origin ${origin}`));
+    },
+    credentials: true
+  })
+);
 app.use(morgan('dev'));
 app.use(
   rateLimit({
@@ -32,7 +45,7 @@ app.post(
   stripeWebhook
 );
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'bright-minds-academy-api' });
@@ -43,13 +56,15 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/download', downloadRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
 
 connectDb()
-  .then(() => {
-    app.listen(env.port, () => {
+  .then(async () => {
+    await bootstrapAdmin();
+    app.listen(env.port, '0.0.0.0', () => {
       console.log(`API listening on port ${env.port}`);
     });
   })

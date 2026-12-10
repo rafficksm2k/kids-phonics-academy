@@ -65,13 +65,13 @@ export async function sendPurchaseEmail({
   const transporter = createTransport();
   const text = `Hi ${name},
 
-Thank you for purchasing ${productTitle} from Bright Minds Academy.
+Thank you for purchasing ${productTitle} from Preethi's Playful Mind.
 
 Your secure download link (valid for 7 days):
 ${downloadUrl}
 
 Happy learning!
-Bright Minds Academy`;
+Preethi's Playful Mind`;
 
   if (!transporter) {
     console.warn("[mail] SMTP is not configured. Purchase email skipped.");

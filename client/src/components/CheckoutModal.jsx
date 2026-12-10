@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { api } from '../api/client';
+import { useEffect, useState } from 'react';
+import { api, apiBase } from '../api/client';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -8,6 +8,10 @@ export default function CheckoutModal({ product, onClose }) {
   const [customerEmail, setCustomerEmail] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    fetch(`${apiBase()}/health`).catch(() => {});
+  }, []);
 
   if (!product) return null;
 
@@ -66,7 +70,7 @@ export default function CheckoutModal({ product, onClose }) {
         key: checkoutKey,
         amount: order.amount,
         currency: order.currency,
-        name: 'Bright Minds Academy',
+        name: "Preethi's Playful Mind",
         description: order.productTitle,
         order_id: order.razorpayOrderId,
         prefill: { name: customerName, email: customerEmail },

@@ -1,13 +1,26 @@
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {})
-    },
-    ...options
-  });
+export function apiBase() {
+  return API_URL;
+}
+
+async function request(path, options = {}, attempt = 1) {
+  let response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      },
+      ...options
+    });
+  } catch (error) {
+    if (attempt === 1) {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return request(path, options, 2);
+    }
+    throw error;
+  }
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
