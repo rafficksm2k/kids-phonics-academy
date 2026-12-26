@@ -13,10 +13,12 @@ html,
 body,
 #root {
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
   font-family: var(--font-sans);
   color: #1f3b4d;
   background:

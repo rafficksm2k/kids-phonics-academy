@@ -105,7 +105,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="relative">
+        <div className="relative overflow-hidden">
           <div className="blob absolute -left-6 -top-6 h-40 w-40 bg-sun/70" />
           <div className="blob absolute -bottom-8 -right-4 h-36 w-36 bg-leaf/60" />
           <img
