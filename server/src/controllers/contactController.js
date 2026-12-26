@@ -17,7 +17,9 @@ export async function submitContact(req, res, next) {
     }
 
     const saved = await ContactMessage.create({ name, email, message });
-    await sendContactNotification(saved);
+    sendContactNotification(saved).catch((error) => {
+      console.error('[mail] Contact notification failed; message still saved', error);
+    });
 
     res.status(201).json({ message: 'Message received. We will get back to you soon.' });
   } catch (error) {

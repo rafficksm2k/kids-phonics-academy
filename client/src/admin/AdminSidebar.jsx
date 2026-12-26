@@ -17,8 +17,8 @@ const links = [
   { to: '/admin/products', label: 'Products', icon: FaBoxOpen },
   { to: '/admin/orders', label: 'Orders', icon: FaReceipt },
   // { to: '/admin/analytics', label: 'Analytics', icon: FaChartPie },
-  { to: '/admin/downloads', label: 'Downloads', icon: FaDownload },
-  // { to: '/admin/messages', label: 'Messages', icon: FaEnvelope },
+  // { to: '/admin/downloads', label: 'Downloads', icon: FaDownload },
+  { to: '/admin/messages', label: 'Messages', icon: FaEnvelope },
   { to: '/admin/settings', label: 'Settings', icon: FaCog }
 ];
 
