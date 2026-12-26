@@ -19,14 +19,28 @@ const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/$/, '');
+  if (env.clientOrigins.includes(normalized)) return true;
+  try {
+    const host = new URL(normalized).hostname;
+    if (host.endsWith('.netlify.app')) return true;
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.clientOrigins.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         callback(null, true);
         return;
       }
-      callback(new Error(`CORS blocked for origin ${origin}`));
+      console.warn(`[cors] blocked origin ${origin}`);
+      callback(null, false);
     },
     credentials: true
   })
