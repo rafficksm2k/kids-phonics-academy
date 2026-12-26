@@ -52,18 +52,16 @@ async function fulfillPaidOrder(order, product) {
     productId: String(order.productId),
     email: order.customerEmail
   });
-  const downloadUrl = `${env.clientUrl}/payment/success?token=${token}&orderId=${order.orderId}`;
+  const downloadUrl = `${env.clientUrl}/payment/success?token=${encodeURIComponent(token)}&orderId=${encodeURIComponent(order.orderId)}`;
 
-  try {
-    await sendPurchaseEmail({
-      to: order.customerEmail,
-      name: order.customerName,
-      productTitle: product.title,
-      downloadUrl
-    });
-  } catch (error) {
+  sendPurchaseEmail({
+    to: order.customerEmail,
+    name: order.customerName,
+    productTitle: product.title,
+    downloadUrl
+  }).catch((error) => {
     console.error('[mail] Purchase email failed; payment still marked paid', error);
-  }
+  });
 
   return { order, token, alreadyPaid: false };
 }
