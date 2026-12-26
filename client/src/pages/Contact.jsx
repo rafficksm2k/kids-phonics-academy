@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/client";
 import { useSiteSettings } from "../hooks/useSiteSettings";
+import contactPhoto from "../assets/images/contact.jpg";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -62,7 +63,7 @@ export default function Contact() {
           </p>
         </div>
         <img
-          src="../src/assets/images/contact.jpg"
+          src={contactPhoto}
           alt="Children learning together in a colourful classroom"
           className="mt-6 h-72 w-full rounded-3xl object-cover shadow-xl"
         />

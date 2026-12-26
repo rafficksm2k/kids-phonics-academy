@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSiteSettings } from "../hooks/useSiteSettings";
+import brainGym from "../assets/images/brain_gym.webp";
+import puzzle from "../assets/images/puzzle.jpg";
 
 const features = [
   {
@@ -71,10 +73,8 @@ const testimonials = [
 
 export default function Home() {
   const settings = useSiteSettings();
-  const heroImage =
-    settings.heroBannerUrl || "../src/assets/images/brain_gym.webp";
-  const puzzleImage =
-    settings.puzzleImageUrl || "../src/assets/images/puzzle.jpg";
+  const heroImage = settings.heroBannerUrl || brainGym;
+  const puzzleImage = settings.puzzleImageUrl || puzzle;
   return (
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2">
