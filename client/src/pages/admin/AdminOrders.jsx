@@ -25,7 +25,7 @@ export default function AdminOrders() {
         <select className="rounded-xl border px-3 py-2" value={filters.category} onChange={(e) => { setPage(1); setFilters({ ...filters, category: e.target.value }); }}>
           <option value="">All categories</option>
           <option value="brain-exercise">Brain Exercise</option>
-          <option value="phonics">Phonics</option>
+          {/* <option value="phonics">Phonics</option> */}
         </select>
         <input className="rounded-xl border px-3 py-2" placeholder="Product, email or order ID" value={filters.product} onChange={(e) => { setPage(1); setFilters({ ...filters, product: e.target.value }); }} />
       </div>

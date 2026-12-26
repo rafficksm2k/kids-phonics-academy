@@ -4,6 +4,13 @@ export function apiBase() {
   return API_URL;
 }
 
+function shouldRetry(attempt, status, message) {
+  if (attempt >= 4) return false;
+  if (!status) return true;
+  if (status === 502 || status === 503) return true;
+  return String(message || '').includes('API is not running on port 5000');
+}
+
 async function request(path, options = {}, attempt = 1) {
   let response;
   try {
@@ -15,15 +22,23 @@ async function request(path, options = {}, attempt = 1) {
       ...options
     });
   } catch (error) {
-    if (attempt === 1) {
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      return request(path, options, 2);
+    if (shouldRetry(attempt)) {
+      await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      return request(path, options, attempt + 1);
     }
-    throw error;
+    const network = new Error(
+      'Cannot reach the API on port 5000. Keep `cd server && npm run dev` running, then try again.'
+    );
+    network.cause = error;
+    throw network;
   }
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (shouldRetry(attempt, response.status, data.message)) {
+      await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      return request(path, options, attempt + 1);
+    }
     throw new Error(data.message || 'Request failed');
   }
   return data;

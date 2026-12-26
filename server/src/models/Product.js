@@ -1,7 +1,16 @@
 import mongoose from 'mongoose';
 
 export const PRODUCT_CATEGORIES = ['phonics', 'brain-exercise'];
-export const PRODUCT_SUBCATEGORIES = ['basic', 'advanced', 'age4to6', 'age6to8', 'age8plus'];
+export const PRODUCT_SUBCATEGORIES = [
+  'basic',
+  'advanced',
+  'level1',
+  'level2',
+  'level3',
+  'age4to6',
+  'age6to8',
+  'age8plus'
+];
 
 const productSchema = new mongoose.Schema(
   {

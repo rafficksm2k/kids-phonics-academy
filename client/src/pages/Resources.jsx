@@ -1,45 +1,44 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import ProductGrid from '../components/ProductGrid';
-import Pagination from '../components/Pagination';
 import PreviewModal from '../components/PreviewModal';
 import CheckoutModal from '../components/CheckoutModal';
 import ResourceHubCard from '../components/ResourceHubCard';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 1;
 
 const HUBS = [
   {
     id: 'brain-exercise',
     title: 'Brain Exercise Resources',
-    description: 'Improve concentration, memory and thinking skills.',
+    description: 'Improve concentration, memory and thinking skills. Choose a level to preview and buy that pack.',
     image: 'https://res.cloudinary.com/t1tk69nn/image/upload/v1791121722/activity.jpg',
     imageAlt: 'Children doing colourful brain gym and cognitive play',
     buttons: [
-      { key: 'brain-exercise:age4to6', label: 'Age 4-6', category: 'brain-exercise', subCategory: 'age4to6', idleClass: 'bg-leaf/40', activeClass: 'bg-leaf' },
-      { key: 'brain-exercise:age6to8', label: 'Age 6-8', category: 'brain-exercise', subCategory: 'age6to8', idleClass: 'bg-sun', activeClass: 'bg-mango' },
-      { key: 'brain-exercise:age8plus', label: 'Age 8+', category: 'brain-exercise', subCategory: 'age8plus', idleClass: 'bg-sky/40', activeClass: 'bg-sky' }
-    ]
-  },
-  {
-    id: 'phonics',
-    title: 'Phonics Resources',
-    description: 'Build strong reading, blending and phonics skills.',
-    image: 'https://res.cloudinary.com/t1tk69nn/image/upload/v1791121725/resources.jpg',
-    imageAlt: 'Colourful classroom with children learning letters',
-    buttons: [
-      { key: 'phonics:basic', label: 'Basic', category: 'phonics', subCategory: 'basic', idleClass: 'bg-sun', activeClass: 'bg-mango' },
-      { key: 'phonics:advanced', label: 'Advanced', category: 'phonics', subCategory: 'advanced', idleClass: 'bg-sky/40', activeClass: 'bg-sky' }
+      { key: 'brain-exercise:level1', label: 'Level 1', category: 'brain-exercise', subCategory: 'level1', idleClass: 'bg-leaf/40', activeClass: 'bg-leaf' },
+      { key: 'brain-exercise:level2', label: 'Level 2', category: 'brain-exercise', subCategory: 'level2', idleClass: 'bg-sun', activeClass: 'bg-mango' },
+      { key: 'brain-exercise:level3', label: 'Level 3', category: 'brain-exercise', subCategory: 'level3', idleClass: 'bg-sky/40', activeClass: 'bg-sky' }
     ]
   }
+  // {
+  //   id: 'phonics',
+  //   title: 'Phonics Resources',
+  //   description: 'Build strong reading, blending and phonics skills.',
+  //   image: 'https://res.cloudinary.com/t1tk69nn/image/upload/v1791121725/resources.jpg',
+  //   imageAlt: 'Colourful classroom with children learning letters',
+  //   buttons: [
+  //     { key: 'phonics:basic', label: 'Basic', category: 'phonics', subCategory: 'basic', idleClass: 'bg-sun', activeClass: 'bg-mango' },
+  //     { key: 'phonics:advanced', label: 'Advanced', category: 'phonics', subCategory: 'advanced', idleClass: 'bg-sky/40', activeClass: 'bg-sky' }
+  //   ]
+  // }
 ];
 
 const FILTER_LABELS = {
   'phonics:basic': 'Phonics · Basic',
   'phonics:advanced': 'Phonics · Advanced',
-  'brain-exercise:age4to6': 'Brain Exercise · Age 4-6',
-  'brain-exercise:age6to8': 'Brain Exercise · Age 6-8',
-  'brain-exercise:age8plus': 'Brain Exercise · Age 8+'
+  'brain-exercise:level1': 'Brain Exercise · Level 1',
+  'brain-exercise:level2': 'Brain Exercise · Level 2',
+  'brain-exercise:level3': 'Brain Exercise · Level 3'
 };
 
 export default function Resources() {
@@ -112,12 +111,11 @@ export default function Resources() {
         <p className="inline-block rounded-full bg-sun px-4 py-1 text-sm font-extrabold text-sky-900">Brain gym & learning store</p>
         <h1 className="mt-3 font-display text-4xl text-sky-900 sm:text-5xl">Resources</h1>
         <p className="mx-auto mt-3 max-w-2xl font-semibold text-slate-600">
-          Start with brain exercise packs for memory, focus and thinking — phonics collections are here too when you
-          need them.
+          Choose a level, then preview and buy that brain exercise pack.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6">
         {HUBS.map((hub) => (
           <ResourceHubCard
             key={hub.id}
@@ -131,24 +129,17 @@ export default function Resources() {
       <div id="resource-results" className="mt-10 scroll-mt-24">
         {!filter ? (
           <div className="rounded-3xl bg-white p-8 text-center shadow">
-            <p className="font-display text-2xl text-sky-800">Pick a button above</p>
-            <p className="mt-2 text-slate-600">Products appear here after you choose an age group, Basic, or Advanced.</p>
+            <p className="font-display text-2xl text-sky-800">Pick a level above</p>
+            <p className="mt-2 text-slate-600">One pack appears here after you choose Level 1, Level 2, or Level 3.</p>
           </div>
         ) : (
           <>
             <p className="mb-4 font-bold text-sky-800">
-              {loading ? 'Loading packs…' : `${FILTER_LABELS[filter.key]} · ${data.pagination.total || 0} packs`}
+              {loading ? 'Loading pack…' : FILTER_LABELS[filter.key]}
             </p>
             {error ? <p className="mb-4 rounded-2xl bg-red-100 p-4 font-bold text-red-700">{error}</p> : null}
             {!loading && !error ? (
-              <>
-                <ProductGrid products={data.products} onPreview={openPreview} onBuy={openBuy} />
-                <Pagination
-                  page={data.pagination.page}
-                  totalPages={data.pagination.totalPages}
-                  onPageChange={setPage}
-                />
-              </>
+              <ProductGrid products={data.products.slice(0, 1)} onPreview={openPreview} onBuy={openBuy} />
             ) : null}
           </>
         )}

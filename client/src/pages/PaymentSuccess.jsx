@@ -2,9 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 
+async function fetchDownload(token, attempts = 3) {
+  let lastError;
+  for (let i = 1; i <= attempts; i += 1) {
+    try {
+      return await api.download(token);
+    } catch (error) {
+      lastError = error;
+      if (i < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 500 * i));
+      }
+    }
+  }
+  throw lastError;
+}
+
 export default function PaymentSuccess() {
   const [params] = useSearchParams();
-  const [state, setState] = useState({ loading: true, error: '', download: null, meta: null });
+  const token = params.get('token') || '';
+  const [state, setState] = useState({ loading: true, error: '', download: null });
   const ran = useRef(false);
 
   useEffect(() => {
@@ -12,32 +28,40 @@ export default function PaymentSuccess() {
     ran.current = true;
     async function confirm() {
       try {
-        let token = params.get('token');
+        let downloadToken = token;
         const sessionId = params.get('session_id');
-        let meta = null;
-        if (!token && sessionId) {
-          meta = await api.confirmStripe(sessionId);
-          token = meta.token;
+        if (!downloadToken && sessionId) {
+          const meta = await api.confirmStripe(sessionId);
+          downloadToken = meta.token;
         }
-        if (!token) {
+        if (!downloadToken) {
           throw new Error('Missing payment confirmation details');
         }
-        const download = await api.download(token);
-        setState({ loading: false, error: '', download: { ...download, token }, meta });
-        if (download.url) {
-          window.open(download.url, '_blank', 'noopener,noreferrer');
-        }
+        const download = await fetchDownload(downloadToken);
+        setState({ loading: false, error: '', download: { ...download, token: downloadToken } });
       } catch (error) {
-        setState({ loading: false, error: error.message, download: null, meta: null });
+        setState({
+          loading: false,
+          error: error.message,
+          download: token ? { token, url: '', title: '' } : null
+        });
       }
     }
     confirm();
-  }, [params]);
+  }, [params, token]);
 
   async function downloadAgain() {
-    if (!state.download?.token) return;
-    const download = await api.download(state.download.token);
-    window.open(download.url, '_blank', 'noopener,noreferrer');
+    const downloadToken = state.download?.token || token;
+    if (!downloadToken) return;
+    try {
+      const download = await fetchDownload(downloadToken);
+      setState({ loading: false, error: '', download: { ...download, token: downloadToken } });
+      if (download.url) {
+        window.open(download.url, '_blank', 'noopener,noreferrer');
+      }
+    } catch (error) {
+      setState((current) => ({ ...current, error: error.message }));
+    }
   }
 
   return (
@@ -46,20 +70,30 @@ export default function PaymentSuccess() {
         <h1 className="font-display text-4xl text-leaf">Payment success</h1>
         {state.loading ? <p className="mt-4">Confirming your order…</p> : null}
         {state.error ? <p className="mt-4 font-bold text-red-600">{state.error}</p> : null}
-        {state.download ? (
+        {state.download?.url ? (
           <>
             <p className="mt-4 text-slate-700">
               {state.download.title} is ready. Downloads are tracked and the PDF is served from Cloudinary after
               server-side payment checks.
             </p>
-            <button
-              type="button"
-              onClick={downloadAgain}
-              className="mt-6 rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+            <a
+              href={state.download.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
             >
               Secure Download
-            </button>
+            </a>
           </>
+        ) : null}
+        {!state.loading && (state.download?.token || token) && !state.download?.url ? (
+          <button
+            type="button"
+            onClick={downloadAgain}
+            className="mt-6 rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+          >
+            Try download again
+          </button>
         ) : null}
         <Link to="/resources" className="mt-6 block font-bold text-sky-700">
           Back to resources

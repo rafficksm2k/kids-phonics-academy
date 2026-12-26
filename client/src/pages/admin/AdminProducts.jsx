@@ -7,9 +7,12 @@ const LABELS = {
   'brain-exercise': 'Brain Exercise',
   basic: 'Basic',
   advanced: 'Advanced',
-  age4to6: 'Age 4-6',
-  age6to8: 'Age 6-8',
-  age8plus: 'Age 8+'
+  level1: 'Level 1',
+  level2: 'Level 2',
+  level3: 'Level 3',
+  age4to6: 'Level 1',
+  age6to8: 'Level 2',
+  age8plus: 'Level 3'
 };
 
 export default function AdminProducts() {
@@ -78,7 +81,7 @@ export default function AdminProducts() {
               <th className="p-3">Product Code</th>
               <th className="p-3">Title</th>
               <th className="p-3">Category</th>
-              <th className="p-3">Subcategory</th>
+              <th className="p-3">Level</th>
               <th className="p-3">Price</th>
               <th className="p-3">Downloads</th>
               <th className="p-3">Views</th>
@@ -101,10 +104,10 @@ export default function AdminProducts() {
                 <td className="p-3 font-bold">{product.title}</td>
                 <td className="p-3">{LABELS[product.category] || product.category}</td>
                 <td className="p-3">{LABELS[product.subCategory] || product.subCategory}</td>
-                <td className="p-3">€{product.priceEUR} / ₹{product.priceINR}</td>
+                <td className="p-3">{/* €{product.priceEUR} / */}₹{product.priceINR}</td>
                 <td className="p-3">{product.downloads}</td>
                 <td className="p-3">{product.views}</td>
-                <td className="p-3">€{product.revenue?.EUR || 0} / ₹{product.revenue?.INR || 0}</td>
+                <td className="p-3">{/* €{product.revenue?.EUR || 0} / */}₹{product.revenue?.INR || 0}</td>
                 <td className="p-3">
                   <button type="button" onClick={() => toggleActive(product)} className={`rounded-full px-2 py-1 text-xs font-bold ${product.active ? 'bg-green-100 text-green-800' : 'bg-slate-200 text-slate-600'}`}>
                     {product.active ? 'Active' : 'Inactive'}

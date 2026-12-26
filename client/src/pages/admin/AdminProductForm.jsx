@@ -9,7 +9,7 @@ const EMPTY = {
   description: '',
   longDescription: '',
   category: 'brain-exercise',
-  subCategory: 'age4to6',
+  subCategory: 'level1',
   priceINR: 0,
   priceEUR: 0,
   thumbnailUrl: '',
@@ -20,9 +20,9 @@ const EMPTY = {
 
 const SUBS = {
   'brain-exercise': [
-    { value: 'age4to6', label: 'Age 4-6' },
-    { value: 'age6to8', label: 'Age 6-8' },
-    { value: 'age8plus', label: 'Age 8+' }
+    { value: 'level1', label: 'Level 1' },
+    { value: 'level2', label: 'Level 2' },
+    { value: 'level3', label: 'Level 3' }
   ],
   phonics: [
     { value: 'basic', label: 'Basic' },
@@ -42,7 +42,18 @@ export default function AdminProductForm() {
 
   useEffect(() => {
     if (!id) return;
-    adminApi.product(id).then((product) => setForm({ ...EMPTY, ...product })).catch((err) => setError(err.message));
+    adminApi.product(id).then((product) => {
+      const mapped = {
+        ...EMPTY,
+        ...product,
+        subCategory: {
+          age4to6: 'level1',
+          age6to8: 'level2',
+          age8plus: 'level3'
+        }[product.subCategory] || product.subCategory
+      };
+      setForm(mapped);
+    }).catch((err) => setError(err.message));
   }, [id]);
 
   function setField(key, value) {
@@ -105,11 +116,11 @@ export default function AdminProductForm() {
           Category
           <select className="mt-1 w-full rounded-xl border px-3 py-2" value={form.category} onChange={(e) => setField('category', e.target.value)}>
             <option value="brain-exercise">Brain Exercise Resources</option>
-            <option value="phonics">Phonics Resources</option>
+            {/* <option value="phonics">Phonics Resources</option> */}
           </select>
         </label>
         <label className="block text-sm font-bold">
-          Subcategory
+          Level
           <select className="mt-1 w-full rounded-xl border px-3 py-2" value={form.subCategory} onChange={(e) => setField('subCategory', e.target.value)}>
             {subOptions.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
@@ -117,7 +128,7 @@ export default function AdminProductForm() {
           </select>
         </label>
         <Field label="Price INR" type="number" value={form.priceINR} onChange={(v) => setField('priceINR', v)} />
-        <Field label="Price EUR" type="number" value={form.priceEUR} onChange={(v) => setField('priceEUR', v)} />
+        {/* <Field label="Price EUR" type="number" value={form.priceEUR} onChange={(v) => setField('priceEUR', v)} /> */}
       </div>
       <FileDropzone
         label="Thumbnail Upload"

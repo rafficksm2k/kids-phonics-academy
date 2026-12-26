@@ -4,7 +4,7 @@ import { ProductAnalytics } from '../models/ProductAnalytics.js';
 import { Order } from '../models/Order.js';
 
 const SUBCATEGORY_BY_CATEGORY = {
-  'brain-exercise': ['age4to6', 'age6to8', 'age8plus'],
+  'brain-exercise': ['level1', 'level2', 'level3', 'age4to6', 'age6to8', 'age8plus'],
   phonics: ['basic', 'advanced']
 };
 

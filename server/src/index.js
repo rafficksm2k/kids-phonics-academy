@@ -48,7 +48,7 @@ app.post(
 app.use(express.json({ limit: '2mb' }));
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, service: 'bright-minds-academy-api' });
+  res.json({ ok: true, service: 'preethi-playful-minds-api' });
 });
 
 app.use('/api/products', productRoutes);
@@ -64,9 +64,11 @@ app.use(errorHandler);
 connectDb()
   .then(async () => {
     await bootstrapAdmin();
-    app.listen(env.port, '0.0.0.0', () => {
+    const server = app.listen(env.port, '0.0.0.0', () => {
       console.log(`API listening on port ${env.port}`);
     });
+    server.keepAliveTimeout = 65_000;
+    server.headersTimeout = 66_000;
   })
   .catch((error) => {
     console.error('Failed to start server', error);

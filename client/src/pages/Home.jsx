@@ -73,6 +73,8 @@ export default function Home() {
   const settings = useSiteSettings();
   const heroImage =
     settings.heroBannerUrl || "../src/assets/images/brain_gym.webp";
+  const puzzleImage =
+    settings.puzzleImageUrl || "../src/assets/images/puzzle.jpg";
   return (
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2">
@@ -114,9 +116,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 py-8">
+        <h2 className="text-center font-display text-3xl text-sky-800">
+          Fun brain challenges they will love
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((item) => (
+            <article
+              key={item.title}
+              className={`${item.color} rounded-3xl p-5 text-sky-950 shadow-md`}
+            >
+              <p className="text-3xl">{item.icon}</p>
+              <h3 className="mt-2 font-display text-xl">{item.title}</h3>
+              <p className="mt-2 text-sm font-semibold">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
         <img
-          src="../src/assets/images/puzzle.jpg"
+          src={puzzleImage}
           alt="Child building thinking skills through play"
           className="w-full h-auto object-contain"
         />
@@ -137,24 +157,6 @@ export default function Home() {
             Phonics resources are available too, as a secondary collection
             inside Resources.
           </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <h2 className="text-center font-display text-3xl text-sky-800">
-          Fun brain challenges they will love
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((item) => (
-            <article
-              key={item.title}
-              className={`${item.color} rounded-3xl p-5 text-sky-950 shadow-md`}
-            >
-              <p className="text-3xl">{item.icon}</p>
-              <h3 className="mt-2 font-display text-xl">{item.title}</h3>
-              <p className="mt-2 text-sm font-semibold">{item.text}</p>
-            </article>
-          ))}
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 export default function ResourceHubCard({ title, description, image, imageAlt, buttons, activeKey, onSelect }) {
   return (
     <article className="overflow-hidden rounded-[2rem] bg-white shadow-xl ring-4 ring-white transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
-      <div className="relative h-52">
+      <div className="relative h-64 sm:h-80">
         <img src={image} alt={imageAlt} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-sky-900/70 to-transparent" />
         <h2 className="absolute bottom-4 left-5 font-display text-3xl text-white">{title}</h2>
