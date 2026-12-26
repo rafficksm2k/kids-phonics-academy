@@ -27,7 +27,9 @@ async function request(path, options = {}, attempt = 1) {
       return request(path, options, attempt + 1);
     }
     const network = new Error(
-      'Cannot reach the API on port 5000. Keep `cd server && npm run dev` running, then try again.'
+      API_URL.startsWith('http')
+        ? 'Cannot reach the API. Check CORS (CLIENT_URL on Render must include this site) and that the API is awake.'
+        : 'Cannot reach the API on port 5000. Keep `cd server && npm run dev` running, then try again.'
     );
     network.cause = error;
     throw network;

@@ -14,11 +14,18 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isDev: (process.env.NODE_ENV || 'development') !== 'production',
   port: Number(process.env.PORT) || 5000,
-  clientUrl: (process.env.CLIENT_URL || 'http://localhost:5173').split(',')[0].trim(),
-  clientOrigins: (process.env.CLIENT_URL || 'http://localhost:5173')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
+  clientUrl: (process.env.CLIENT_URL || 'https://preethiplayfulmind.netlify.app').split(',')[0].trim().replace(/\/$/, ''),
+  clientOrigins: [
+    ...new Set([
+      ...(process.env.CLIENT_URL || 'https://preethiplayfulmind.netlify.app,http://localhost:5173,http://localhost:5174')
+        .split(',')
+        .map((origin) => origin.trim().replace(/\/$/, ''))
+        .filter(Boolean),
+      'https://preethiplayfulmind.netlify.app',
+      'http://localhost:5173',
+      'http://localhost:5174'
+    ])
+  ],
   mongoUri: process.env.MONGODB_URI || '',
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
   adminApiKey: process.env.ADMIN_API_KEY || '',
