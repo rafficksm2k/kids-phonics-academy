@@ -37,7 +37,8 @@ const productSchema = new mongoose.Schema(
     priceINR: { type: Number, required: true, min: 0 },
     thumbnailUrl: { type: String, default: '' },
     pdfUrl: { type: String, default: '' },
-    active: { type: Boolean, default: true, index: true }
+    active: { type: Boolean, default: true, index: true },
+    archived: { type: Boolean, default: false, index: true }
   },
   { timestamps: true }
 );

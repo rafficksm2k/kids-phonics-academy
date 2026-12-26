@@ -37,9 +37,17 @@ export default function AdminProducts() {
   }
 
   async function remove(product) {
-    if (!window.confirm(`Delete or deactivate ${product.title}?`)) return;
-    await adminApi.deleteProduct(product._id);
-    await load();
+    if (!window.confirm(`Delete ${product.title}?`)) return;
+    try {
+      await adminApi.deleteProduct(product._id);
+      setData((current) => ({
+        ...current,
+        products: current.products.filter((item) => item._id !== product._id)
+      }));
+      await load();
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (

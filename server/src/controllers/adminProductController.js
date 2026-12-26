@@ -47,7 +47,7 @@ export async function listAdminProducts(req, res, next) {
     const category = String(req.query.category || '').trim();
     const status = String(req.query.status || '').trim();
 
-    const filter = {};
+    const filter = { archived: { $ne: true } };
     if (category) filter.category = category;
     if (status === 'active') filter.active = true;
     if (status === 'inactive') filter.active = false;
@@ -196,10 +196,14 @@ export async function deleteAdminProduct(req, res, next) {
   try {
     const paid = await Order.countDocuments({ productId: req.params.id, paymentStatus: 'paid' });
     if (paid > 0) {
-      const product = await Product.findByIdAndUpdate(req.params.id, { active: false }, { new: true });
+      const product = await Product.findByIdAndUpdate(
+        req.params.id,
+        { active: false, archived: true },
+        { new: true }
+      );
       if (!product) return res.status(404).json({ message: 'Product not found' });
       return res.json({
-        message: 'Product has paid orders, so it was deactivated instead of deleted',
+        message: 'Product has paid orders, so it was removed from the catalogue (buyers can still download)',
         product
       });
     }
