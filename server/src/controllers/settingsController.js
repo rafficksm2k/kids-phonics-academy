@@ -48,7 +48,7 @@ function toPublicSettings(doc) {
   const facebookUrl = doc.facebookUrl || env.facebookUrl || '';
   const instagramUrl = doc.instagramUrl || env.instagramUrl || '';
   const contactEmail = doc.contactEmail || env.contactEmail || '';
-  const phoneNumber = doc.phoneNumber || env.phoneNumber || '';
+  const phoneNumber = doc.phoneNumber || '';
   return {
     academyName: doc.academyName || "Preethi's Playful Mind",
     footerText:

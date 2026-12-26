@@ -7,8 +7,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Contact() {
   const settings = useSiteSettings();
-  const email = settings.contactEmail || "rafficksm2k@example.com";
-  const phone = settings.phoneNumber || "+49 174 6065256";
+  const email = settings.contactEmail || "";
+  const phone = settings.phoneNumber || "";
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("");
@@ -55,12 +55,16 @@ export default function Contact() {
           We love helping families and classrooms find the right brain gym and learning pack.
         </p>
         <div className="mt-6 space-y-3 rounded-3xl bg-white p-6 shadow-lg">
-          <p>
-            <strong>Email:</strong> {email}
-          </p>
-          <p>
-            <strong>Phone:</strong> {phone}
-          </p>
+          {email ? (
+            <p>
+              <strong>Email:</strong> {email}
+            </p>
+          ) : null}
+          {phone ? (
+            <p>
+              <strong>Phone:</strong> {phone}
+            </p>
+          ) : null}
         </div>
         <img
           src={contactPhoto}

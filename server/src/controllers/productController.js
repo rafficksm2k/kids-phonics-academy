@@ -35,7 +35,7 @@ export async function listProducts(req, res, next) {
     const category = String(req.query.category || '').trim();
     const subCategory = String(req.query.subCategory || '').trim();
 
-    const filter = { active: true };
+    const filter = { active: true, archived: { $ne: true } };
     if (category && category !== 'All') {
       filter.category = category;
     }
