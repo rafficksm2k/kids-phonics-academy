@@ -1,5 +1,5 @@
 {
-  "name": "bright-minds-academy-server",
+  "name": "preethi-playful-minds-server",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,6 +8,7 @@
     "dev": "node --watch src/index.js",
     "seed": "node src/scripts/seed.js",
     "migrate:categories": "node src/scripts/migrate-categories.js",
+    "migrate:levels": "node src/scripts/migrate-levels.js",
     "admin:set-credentials": "node src/scripts/set-admin.js"
   },
   "dependencies": {

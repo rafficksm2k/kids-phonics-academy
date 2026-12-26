@@ -10,7 +10,7 @@ export async function uploadThumbnail(req, res, next) {
   try {
     if (!req.file) return res.status(400).json({ message: 'Thumbnail file is required' });
     const result = await uploadBufferToCloudinary(req.file.buffer, {
-      folder: 'bright-minds/thumbnails',
+      folder: 'preethi-playful-minds/thumbnails',
       resourceType: 'image'
     });
     res.json({ url: result.secure_url, publicId: result.public_id });
@@ -23,7 +23,7 @@ export async function uploadPdf(req, res, next) {
   try {
     if (!req.file) return res.status(400).json({ message: 'PDF file is required' });
     const result = await uploadBufferToCloudinary(req.file.buffer, {
-      folder: 'bright-minds/pdfs',
+      folder: 'preethi-playful-minds/pdfs',
       resourceType: 'auto'
     });
     res.json({ url: result.secure_url, publicId: result.public_id });
@@ -35,7 +35,7 @@ export async function uploadPdf(req, res, next) {
 export async function uploadImage(req, res, next) {
   try {
     if (!req.file) return res.status(400).json({ message: 'Image file is required' });
-    const folder = req.query.folder === 'logo' ? 'bright-minds/logo' : 'bright-minds/banners';
+    const folder = req.query.folder === 'logo' ? 'preethi-playful-minds/logo' : 'preethi-playful-minds/banners';
     const result = await uploadBufferToCloudinary(req.file.buffer, {
       folder,
       resourceType: 'image'

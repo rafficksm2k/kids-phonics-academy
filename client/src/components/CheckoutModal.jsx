@@ -10,7 +10,22 @@ export default function CheckoutModal({ product, onClose }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch(`${apiBase()}/health`).catch(() => {});
+    let cancelled = false;
+    async function warm() {
+      for (let attempt = 1; attempt <= 4 && !cancelled; attempt += 1) {
+        try {
+          const response = await fetch(`${apiBase()}/health`);
+          if (response.ok) return;
+        } catch {
+          /* first proxy connections often reset on Windows; retry silently */
+        }
+        await new Promise((resolve) => setTimeout(resolve, 250 * attempt));
+      }
+    }
+    warm();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (!product) return null;
@@ -82,7 +97,7 @@ export default function CheckoutModal({ product, onClose }) {
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature
             });
-            window.location.href = `/payment/success?token=${result.token}&orderId=${result.orderId}`;
+            window.location.href = `/payment/success?token=${encodeURIComponent(result.token)}&orderId=${encodeURIComponent(result.orderId)}`;
           } catch (err) {
             const params = new URLSearchParams({
               reason: 'verify',
@@ -119,7 +134,7 @@ export default function CheckoutModal({ product, onClose }) {
     <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">
       <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
         <h3 className="font-display text-2xl text-sky-800">Buy {product.title}</h3>
-        <p className="mt-1 text-sm text-slate-600">No account needed. Pay in EUR (Stripe) or INR (Razorpay).</p>
+        <p className="mt-1 text-sm text-slate-600">No account needed. Pay in INR with Razorpay.</p>
         <label className="mt-4 block text-sm font-bold">
           Name
           <input
@@ -139,14 +154,14 @@ export default function CheckoutModal({ product, onClose }) {
         </label>
         {error ? <p className="mt-3 text-sm font-bold text-red-600">{error}</p> : null}
         <div className="mt-5 grid gap-2">
-          <button
+          {/* <button
             type="button"
             disabled={busy}
             onClick={payStripe}
             className="rounded-2xl bg-sky py-3 font-extrabold text-white"
           >
             Pay €{Number(product.priceEUR).toFixed(2)} with Stripe
-          </button>
+          </button> */}
           <button
             type="button"
             disabled={busy}

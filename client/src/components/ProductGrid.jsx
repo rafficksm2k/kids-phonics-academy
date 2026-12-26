@@ -10,6 +10,14 @@ export default function ProductGrid({ products, onPreview, onBuy }) {
     );
   }
 
+  if (products.length === 1) {
+    return (
+      <div className="mx-auto max-w-md">
+        <ProductCard product={products[0]} onPreview={onPreview} onBuy={onBuy} />
+      </div>
+    );
+  }
+
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (

@@ -10,6 +10,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     logoUrl: { type: String, default: '' },
     heroBannerUrl: { type: String, default: '' },
+    puzzleImageUrl: { type: String, default: '' },
     facebookUrl: { type: String, default: '' },
     instagramUrl: { type: String, default: '' },
     contactEmail: { type: String, default: '' },

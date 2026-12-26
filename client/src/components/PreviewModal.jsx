@@ -9,8 +9,8 @@ export default function PreviewModal({ product, onClose, onBuy }) {
         <h3 className="font-display text-3xl text-sky-800">{product.title}</h3>
         <p className="mt-2 text-slate-600">{product.description}</p>
         {product.longDescription ? <p className="mt-2 text-sm text-slate-500">{product.longDescription}</p> : null}
-        <p className="mt-4 font-extrabold text-mango">
-          €{Number(product.priceEUR).toFixed(2)} · ₹{Number(product.priceINR).toFixed(0)}
+        <p className="mt-4 font-extrabold text-leaf">
+          {/* €{Number(product.priceEUR).toFixed(2)} · */} ₹{Number(product.priceINR).toFixed(0)}
         </p>
         <p className="mt-2 text-sm text-slate-500">
           Full PDF files stay on Cloudinary and unlock only after a verified payment.

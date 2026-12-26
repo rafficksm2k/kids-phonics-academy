@@ -1,5 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL || '/api';
-const TOKEN_KEY = 'bma_admin_token';
+const TOKEN_KEY = 'ppm_admin_token';
 
 export function getAdminToken() {
   return localStorage.getItem(TOKEN_KEY) || '';

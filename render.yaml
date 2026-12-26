@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bright-minds-academy-api
+    name: preethi-playful-minds-api
     runtime: node
     rootDir: server
     buildCommand: npm install

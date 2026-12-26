@@ -21,6 +21,7 @@ export default function AdminSettings() {
     instagramUrl: '',
     logoUrl: '',
     heroBannerUrl: '',
+    puzzleImageUrl: '',
     footerText: ''
   });
   const [status, setStatus] = useState('');
@@ -68,7 +69,8 @@ export default function AdminSettings() {
     setUploading(kind);
     try {
       const result = await adminApi.upload('image', file, kind === 'logo' ? '?folder=logo' : '');
-      setForm((current) => ({ ...current, [kind === 'logo' ? 'logoUrl' : 'heroBannerUrl']: result.url }));
+      const field = { logo: 'logoUrl', banner: 'heroBannerUrl', puzzle: 'puzzleImageUrl' }[kind];
+      setForm((current) => ({ ...current, [field]: result.url }));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -134,6 +136,7 @@ export default function AdminSettings() {
       <Field label="Instagram URL" value={form.instagramUrl} onChange={(v) => setForm({ ...form, instagramUrl: v })} />
       <FileDropzone label="Logo" accept="image/*" hint="Square logo works best" previewUrl={form.logoUrl} busy={uploading === 'logo'} onFile={(file) => upload('logo', file)} />
       <FileDropzone label="Hero Banner" accept="image/*" hint="Wide banner for the homepage" previewUrl={form.heroBannerUrl} busy={uploading === 'banner'} onFile={(file) => upload('banner', file)} />
+      <FileDropzone label="Building strong banner" accept="image/*" hint="Image for the Building strong thinking skills section" previewUrl={form.puzzleImageUrl} busy={uploading === 'puzzle'} onFile={(file) => upload('puzzle', file)} />
       <label className="block text-sm font-bold">
         Footer Text
         <textarea className="mt-1 w-full rounded-xl border px-3 py-2" rows="3" value={form.footerText} onChange={(e) => setForm({ ...form, footerText: e.target.value })} />

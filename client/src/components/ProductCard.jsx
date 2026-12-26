@@ -1,9 +1,12 @@
 const SUBCATEGORY_LABELS = {
   basic: 'Basic',
   advanced: 'Advanced',
-  age4to6: 'Age 4-6',
-  age6to8: 'Age 6-8',
-  age8plus: 'Age 8+'
+  level1: 'Level 1',
+  level2: 'Level 2',
+  level3: 'Level 3',
+  age4to6: 'Level 1',
+  age6to8: 'Level 2',
+  age8plus: 'Level 3'
 };
 
 export default function ProductCard({ product, onPreview, onBuy }) {
@@ -20,7 +23,7 @@ export default function ProductCard({ product, onPreview, onBuy }) {
         <h3 className="font-display text-xl text-sky-800">{product.title}</h3>
         <p className="line-clamp-3 flex-1 text-sm text-slate-600">{product.description}</p>
         <div className="flex items-center justify-between rounded-2xl bg-amber-50 px-3 py-2 text-sm font-extrabold">
-          <span className="text-mango">€{Number(product.priceEUR).toFixed(2)}</span>
+          {/* <span className="text-mango">€{Number(product.priceEUR).toFixed(2)}</span> */}
           <span className="text-leaf">₹{Number(product.priceINR).toFixed(0)}</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
