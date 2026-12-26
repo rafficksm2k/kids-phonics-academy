@@ -1,5 +1,5 @@
-import nodemailer from "nodemailer";
-import { env } from "../config/env.js";
+import nodemailer from 'nodemailer';
+import { env } from '../config/env.js';
 
 function createTransport() {
   if (!env.smtp.user || !env.smtp.pass) {
@@ -15,20 +15,63 @@ function createTransport() {
     socketTimeout: 10_000,
     auth: {
       user: env.smtp.user,
-      pass: env.smtp.pass,
-    },
+      pass: env.smtp.pass
+    }
   });
 }
 
-export async function sendContactNotification({
-  name,
-  email,
-  message,
-  createdAt,
-}) {
+async function sendWithResend({ to, subject, text, replyTo }) {
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.resendApiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: env.contactFrom,
+      to: [to],
+      subject,
+      text,
+      ...(replyTo ? { reply_to: replyTo } : {})
+    })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `Resend ${response.status}`);
+  }
+}
+
+async function sendWithSmtp({ to, subject, text, replyTo }) {
   const transporter = createTransport();
-  const date = new Date(createdAt).toLocaleString("en-GB", {
-    timeZone: "Europe/Berlin",
+  if (!transporter) {
+    throw new Error('SMTP is not configured');
+  }
+  await transporter.sendMail({
+    from: env.contactFrom,
+    to,
+    subject,
+    text,
+    ...(replyTo ? { replyTo } : {})
+  });
+}
+
+async function sendEmail(payload) {
+  if (env.resendApiKey) {
+    await sendWithResend(payload);
+    return { skipped: false, provider: 'resend' };
+  }
+  if (env.smtp.user && env.smtp.pass) {
+    await sendWithSmtp(payload);
+    return { skipped: false, provider: 'smtp' };
+  }
+  console.warn('[mail] No RESEND_API_KEY or SMTP configured. Email skipped.');
+  console.info(payload.text);
+  return { skipped: true };
+}
+
+export async function sendContactNotification({ name, email, message, createdAt }) {
+  const date = new Date(createdAt).toLocaleString('en-GB', {
+    timeZone: 'Europe/Berlin'
   });
   const text = `Name:
 ${name}
@@ -42,30 +85,15 @@ ${message}
 Date:
 ${date}`;
 
-  if (!transporter) {
-    console.warn("[mail] SMTP is not configured. Contact email skipped.");
-    console.info(text);
-    return { skipped: true };
-  }
-
-  await transporter.sendMail({
-    from: env.contactFrom,
+  return sendEmail({
     to: env.adminEmail,
-    replyTo: email,
-    subject: "New Contact Form Submission",
+    subject: 'New Contact Form Submission',
     text,
+    replyTo: email
   });
-
-  return { skipped: false };
 }
 
-export async function sendPurchaseEmail({
-  to,
-  name,
-  productTitle,
-  downloadUrl,
-}) {
-  const transporter = createTransport();
+export async function sendPurchaseEmail({ to, name, productTitle, downloadUrl }) {
   const text = `Hi ${name},
 
 Thank you for purchasing ${productTitle} from Preethi's Playful Mind.
@@ -76,17 +104,9 @@ ${downloadUrl}
 Happy learning!
 Preethi's Playful Mind`;
 
-  if (!transporter) {
-    console.warn("[mail] SMTP is not configured. Purchase email skipped.");
-    return { skipped: true };
-  }
-
-  await transporter.sendMail({
-    from: env.contactFrom,
+  return sendEmail({
     to,
     subject: `Your ${productTitle} is ready`,
-    text,
+    text
   });
-
-  return { skipped: false };
 }
