@@ -1,8 +1,27 @@
 import mongoose from 'mongoose';
 
 export const PRODUCT_CATEGORIES = ['phonics', 'brain-exercise'];
+export const BUNDLE_LEVELS = {
+  level1plus2: ['level1', 'level2'],
+  level1plus3: ['level1', 'level3'],
+  level2plus3: ['level2', 'level3'],
+  level123: ['level1', 'level2', 'level3']
+};
+
 export const SUBCATEGORY_BY_CATEGORY = {
-  'brain-exercise': ['tryme', 'level1', 'level2', 'level3', 'age4to6', 'age6to8', 'age8plus'],
+  'brain-exercise': [
+    'tryme',
+    'level1',
+    'level2',
+    'level3',
+    'level1plus2',
+    'level1plus3',
+    'level2plus3',
+    'level123',
+    'age4to6',
+    'age6to8',
+    'age8plus'
+  ],
   phonics: ['basic', 'advanced']
 };
 export const PRODUCT_SUBCATEGORIES = [

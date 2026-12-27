@@ -23,7 +23,11 @@ const SUBS = {
     { value: 'tryme', label: 'Try Me' },
     { value: 'level1', label: 'Level 1' },
     { value: 'level2', label: 'Level 2' },
-    { value: 'level3', label: 'Level 3' }
+    { value: 'level3', label: 'Level 3' },
+    { value: 'level1plus2', label: 'Level 1 + 2 (offer)' },
+    { value: 'level1plus3', label: 'Level 1 + 3 (offer)' },
+    { value: 'level2plus3', label: 'Level 2 + 3 (offer)' },
+    { value: 'level123', label: 'Level 1 + 2 + 3 (offer)' }
   ],
   phonics: [
     { value: 'basic', label: 'Basic' },
@@ -142,7 +146,11 @@ export default function AdminProductForm() {
       <FileDropzone
         label="PDF Upload"
         accept="application/pdf"
-        hint="Drag and drop a PDF, or click to browse"
+        hint={
+          ['level1plus2', 'level1plus3', 'level2plus3', 'level123'].includes(form.subCategory)
+            ? 'Not needed for offer packs. Buyers get the Level 1 / 2 / 3 PDFs already uploaded.'
+            : 'Drag and drop a PDF, or click to browse'
+        }
         previewUrl={form.pdfUrl}
         busy={uploading === 'pdf'}
         onFile={(file) => upload('pdf', file)}

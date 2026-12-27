@@ -2,6 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 
+function filesFrom(download) {
+  if (download.files?.length) return download.files;
+  if (download.url) return [{ url: download.url, fileName: download.fileName, title: download.title }];
+  return [];
+}
+
+function openFiles(download) {
+  filesFrom(download).forEach((file, index) => {
+    window.setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = file.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (file.fileName) link.download = file.fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }, index * 400);
+  });
+}
+
 async function fetchDownload(token, attempts = 3) {
   let lastError;
   for (let i = 1; i <= attempts; i += 1) {
@@ -39,6 +60,9 @@ export default function PaymentSuccess() {
         }
         const download = await fetchDownload(downloadToken);
         setState({ loading: false, error: '', download: { ...download, token: downloadToken } });
+        if (filesFrom(download).length === 1) {
+          openFiles(download);
+        }
       } catch (error) {
         setState({
           loading: false,
@@ -56,13 +80,13 @@ export default function PaymentSuccess() {
     try {
       const download = await fetchDownload(downloadToken);
       setState({ loading: false, error: '', download: { ...download, token: downloadToken } });
-      if (download.url) {
-        window.open(download.url, '_blank', 'noopener,noreferrer');
-      }
+      openFiles(download);
     } catch (error) {
       setState((current) => ({ ...current, error: error.message }));
     }
   }
+
+  const files = state.download ? filesFrom(state.download) : [];
 
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
@@ -70,23 +94,39 @@ export default function PaymentSuccess() {
         <h1 className="font-display text-4xl text-leaf">Payment success</h1>
         {state.loading ? <p className="mt-4">Confirming your order…</p> : null}
         {state.error ? <p className="mt-4 font-bold text-red-600">{state.error}</p> : null}
-        {state.download?.url ? (
+        {files.length ? (
           <>
             <p className="mt-4 text-slate-700">
-              {state.download.title} is ready. Downloads are tracked and the PDF is served from Cloudinary after
-              server-side payment checks.
+              {state.download.title} is ready.
+              {files.length > 1
+                ? ` This offer pack includes ${files.length} PDFs. Download each one, or all at once.`
+                : ' Downloads are tracked and the PDF is served after payment checks.'}
             </p>
-            <a
-              href={state.download.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+            {files.length > 1 ? (
+              <div className="mt-5 grid gap-2">
+                {files.map((file) => (
+                  <a
+                    key={file.url}
+                    href={file.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-2xl bg-sky px-4 py-3 font-extrabold text-white"
+                  >
+                    Download {file.title || file.fileName}
+                  </a>
+                ))}
+              </div>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => openFiles(state.download)}
+              className="mt-4 inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
             >
-              Secure Download
-            </a>
+              {files.length > 1 ? `Download all ${files.length} PDFs` : 'Secure Download'}
+            </button>
           </>
         ) : null}
-        {!state.loading && (state.download?.token || token) && !state.download?.url ? (
+        {!state.loading && (state.download?.token || token) && !files.length ? (
           <button
             type="button"
             onClick={downloadAgain}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, apiBase } from '../api/client';
+import { BUNDLE_LEVELS } from '../config/levels';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -134,7 +135,11 @@ export default function CheckoutModal({ product, onClose }) {
     <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">
       <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
         <h3 className="font-display text-2xl text-sky-800">Buy {product.title}</h3>
-        <p className="mt-1 text-sm text-slate-600">No account needed. Pay in INR with Razorpay.</p>
+        <p className="mt-1 text-sm text-slate-600">
+          {BUNDLE_LEVELS[product.subCategory]
+            ? `Offer pack: pay once and download ${BUNDLE_LEVELS[product.subCategory].length} PDFs after payment.`
+            : 'No account needed. Pay in INR with Razorpay.'}
+        </p>
         <label className="mt-4 block text-sm font-bold">
           Name
           <input
