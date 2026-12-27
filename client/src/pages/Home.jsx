@@ -1,38 +1,8 @@
 import { Link } from "react-router-dom";
 import { useSiteSettings } from "../hooks/useSiteSettings";
+import { LEVEL_BLOCKS } from "../config/levels";
 import brainGym from "../assets/images/brain_gym.webp";
 import puzzle from "../assets/images/puzzle.jpg";
-
-const features = [
-  {
-    icon: "🧠",
-    title: "Try me!",
-    text: "Free Samples",
-    color: "bg-sun",
-    to: "/resources?level=tryme",
-  },
-  {
-    icon: "🧩",
-    title: "Level 1",
-    text: "Level 1 Beginner",
-    color: "bg-sky",
-    to: "/resources?level=level1",
-  },
-  {
-    icon: "🎯",
-    title: "Level 2",
-    text: "Intermediate",
-    color: "bg-leaf",
-    to: "/resources?level=level2",
-  },
-  {
-    icon: "🚀",
-    title: "Level 3",
-    text: "Advanced",
-    color: "bg-mango",
-    to: "/resources?level=level3",
-  },
-];
 
 const journey = [
   {
@@ -153,15 +123,17 @@ export default function Home() {
           Fun brain challenges they will love
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((item) => (
+          {LEVEL_BLOCKS.map((item) => (
             <Link
               key={item.title}
-              to={item.to}
-              className={`${item.color} rounded-3xl p-5 text-sky-950 shadow-md transition hover:-translate-y-1 hover:shadow-lg`}
+              to={`/resources?level=${item.subCategory}`}
+              className={`${item.color} rounded-3xl p-5 text-center text-sky-950 shadow-md transition hover:-translate-y-1 hover:shadow-lg`}
             >
               <p className="text-3xl">{item.icon}</p>
               <h3 className="mt-2 font-display text-xl">{item.title}</h3>
-              <p className="mt-2 text-sm font-semibold">{item.text}</p>
+              <p className="mt-2 flex items-center justify-center gap-1 text-sm font-semibold">
+                {item.text} <span aria-hidden="true">→</span>
+              </p>
             </Link>
           ))}
         </div>
