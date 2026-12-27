@@ -11,6 +11,10 @@ const LABELS = {
   level1: 'Level 1',
   level2: 'Level 2',
   level3: 'Level 3',
+  level1plus2: 'Level 1 + 2',
+  level1plus3: 'Level 1 + 3',
+  level2plus3: 'Level 2 + 3',
+  level123: 'Level 1 + 2 + 3',
   age4to6: 'Level 1',
   age6to8: 'Level 2',
   age8plus: 'Level 3'

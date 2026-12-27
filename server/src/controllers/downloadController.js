@@ -1,47 +1,91 @@
-import { Order } from "../models/Order.js";
-import { Product } from "../models/Product.js";
-import { DownloadEvent } from "../models/DownloadEvent.js";
-import { signedPdfUrl } from "../config/cloudinary.js";
-import { bumpAnalytics } from "../utils/analytics.js";
-import { verifyDownloadToken } from "../utils/downloadToken.js";
-import { env } from "../config/env.js";
+import { Order } from '../models/Order.js';
+import { Product, BUNDLE_LEVELS } from '../models/Product.js';
+import { DownloadEvent } from '../models/DownloadEvent.js';
+import { signedPdfUrl } from '../config/cloudinary.js';
+import { bumpAnalytics } from '../utils/analytics.js';
+import { verifyDownloadToken } from '../utils/downloadToken.js';
+import { env } from '../config/env.js';
+
+async function filesForProduct(product) {
+  const levels = BUNDLE_LEVELS[product.subCategory];
+  if (!levels) {
+    if (!product.pdfUrl) return [];
+    return [
+      {
+        url: signedPdfUrl(product.pdfUrl),
+        fileName: `${product.productCode}.pdf`,
+        title: product.title,
+        productId: product._id,
+        productCode: product.productCode
+      }
+    ];
+  }
+
+  const parts = await Product.find({
+    category: product.category || 'brain-exercise',
+    subCategory: { $in: levels },
+    archived: { $ne: true }
+  });
+  const byLevel = new Map(parts.map((item) => [item.subCategory, item]));
+  const files = levels
+    .map((level) => byLevel.get(level))
+    .filter((item) => item?.pdfUrl)
+    .map((item) => ({
+      url: signedPdfUrl(item.pdfUrl),
+      fileName: `${item.productCode}.pdf`,
+      title: item.title,
+      productId: item._id,
+      productCode: item.productCode
+    }));
+  if (files.length < levels.length) {
+    const missing = levels.filter((level) => !byLevel.get(level)?.pdfUrl);
+    console.warn('[download] offer pack missing PDFs', {
+      pack: product.subCategory,
+      missing
+    });
+  }
+  return files;
+}
 
 export async function downloadPdf(req, res, next) {
   try {
     const payload = verifyDownloadToken(req.params.token);
     const order = await Order.findOne({
       orderId: payload.orderId,
-      paymentStatus: "paid",
+      paymentStatus: 'paid'
     });
     if (!order) {
-      return res
-        .status(403)
-        .json({ message: "Order is not available for download" });
+      return res.status(403).json({ message: 'Order is not available for download' });
     }
 
     const product = await Product.findById(order.productId);
-    if (!product?.pdfUrl) {
-      return res.status(404).json({ message: "PDF is not available yet" });
+    if (!product) {
+      return res.status(404).json({ message: 'PDF is not available yet' });
+    }
+
+    const files = await filesForProduct(product);
+    if (!files.length) {
+      return res.status(404).json({ message: 'PDF is not available yet' });
     }
 
     order.downloadCount += 1;
     await order.save();
-    await bumpAnalytics(product._id, "downloads");
+    await bumpAnalytics(product._id, 'downloads');
     await DownloadEvent.create({
       orderId: order.orderId,
       productId: product._id,
       productCode: product.productCode,
       productTitle: product.title,
-      category: product.category || "",
+      category: product.category || '',
       customerEmail: order.customerEmail
     });
 
-    const url = signedPdfUrl(product.pdfUrl);
     res.json({
-      url,
-      fileName: `${product.productCode}.pdf`,
+      url: files[0].url,
+      fileName: files[0].fileName,
       title: product.title,
       downloadCount: order.downloadCount,
+      files
     });
   } catch (error) {
     console.warn('[download] 401 from server/src/controllers/downloadController.js (JWT download token, not Razorpay verify)', {
@@ -49,7 +93,7 @@ export async function downloadPdf(req, res, next) {
     });
     error.details = env.isDev ? { original: error.message, file: 'server/src/controllers/downloadController.js' } : undefined;
     error.status = 401;
-    error.message = "Invalid or expired download link";
+    error.message = 'Invalid or expired download link';
     next(error);
   }
 }
