@@ -1,5 +1,6 @@
 import { Product } from '../models/Product.js';
 import { bumpAnalytics } from '../utils/analytics.js';
+import { signedPdfUrl } from '../config/cloudinary.js';
 
 const PUBLIC_FIELDS = [
   'productCode',
@@ -70,6 +71,28 @@ export async function listProducts(req, res, next) {
         total,
         totalPages: Math.max(1, Math.ceil(total / limit))
       }
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function freeDownload(req, res, next) {
+  try {
+    const product = await Product.findOne({
+      _id: req.params.id,
+      active: true,
+      archived: { $ne: true },
+      subCategory: 'tryme'
+    });
+    if (!product?.pdfUrl) {
+      return res.status(404).json({ message: 'Free sample is not available' });
+    }
+    await bumpAnalytics(product._id, 'downloads');
+    res.json({
+      url: signedPdfUrl(product.pdfUrl),
+      fileName: `${product.productCode}.pdf`,
+      title: product.title
     });
   } catch (error) {
     next(error);

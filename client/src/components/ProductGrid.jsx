@@ -1,6 +1,6 @@
 import ProductCard from './ProductCard';
 
-export default function ProductGrid({ products, onPreview, onBuy }) {
+export default function ProductGrid({ products, onPreview, onBuy, onFreeDownload }) {
   if (!products.length) {
     return (
       <div className="rounded-3xl bg-white p-10 text-center shadow">
@@ -13,7 +13,7 @@ export default function ProductGrid({ products, onPreview, onBuy }) {
   if (products.length === 1) {
     return (
       <div className="mx-auto max-w-md">
-        <ProductCard product={products[0]} onPreview={onPreview} onBuy={onBuy} />
+        <ProductCard product={products[0]} onPreview={onPreview} onBuy={onBuy} onFreeDownload={onFreeDownload} />
       </div>
     );
   }
@@ -21,7 +21,7 @@ export default function ProductGrid({ products, onPreview, onBuy }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
-        <ProductCard key={product._id} product={product} onPreview={onPreview} onBuy={onBuy} />
+        <ProductCard key={product._id} product={product} onPreview={onPreview} onBuy={onBuy} onFreeDownload={onFreeDownload} />
       ))}
     </div>
   );

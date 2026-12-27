@@ -20,6 +20,7 @@ const EMPTY = {
 
 const SUBS = {
   'brain-exercise': [
+    { value: 'tryme', label: 'Try Me' },
     { value: 'level1', label: 'Level 1' },
     { value: 'level2', label: 'Level 2' },
     { value: 'level3', label: 'Level 3' }

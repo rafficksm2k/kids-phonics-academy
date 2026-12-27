@@ -1,15 +1,20 @@
 import mongoose from 'mongoose';
-import { Product } from '../models/Product.js';
+import { Product, SUBCATEGORY_BY_CATEGORY } from '../models/Product.js';
 import { ProductAnalytics } from '../models/ProductAnalytics.js';
 import { Order } from '../models/Order.js';
 
-const SUBCATEGORY_BY_CATEGORY = {
-  'brain-exercise': ['level1', 'level2', 'level3', 'age4to6', 'age6to8', 'age8plus'],
-  phonics: ['basic', 'advanced']
-};
+function normalizeSubCategory(value) {
+  const compact = String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]/g, '');
+  if (compact === 'tryme' || compact === 'trym') return 'tryme';
+  return String(value || '').trim();
+}
 
 function allowedSubCategory(category, subCategory) {
-  return (SUBCATEGORY_BY_CATEGORY[category] || []).includes(subCategory);
+  const level = normalizeSubCategory(subCategory);
+  return (SUBCATEGORY_BY_CATEGORY[category] || []).includes(level);
 }
 
 function pickProductFields(body) {
@@ -32,6 +37,7 @@ function pickProductFields(body) {
     if (body[field] !== undefined) payload[field] = body[field];
   }
   if (payload.productCode) payload.productCode = String(payload.productCode).trim();
+  if (payload.subCategory) payload.subCategory = normalizeSubCategory(payload.subCategory);
   if (payload.priceEUR !== undefined) payload.priceEUR = Number(payload.priceEUR);
   if (payload.priceINR !== undefined) payload.priceINR = Number(payload.priceINR);
   if (payload.featured !== undefined) payload.featured = Boolean(payload.featured);

@@ -6,27 +6,31 @@ import puzzle from "../assets/images/puzzle.jpg";
 const features = [
   {
     icon: "🧠",
-    title: "Brain Gym Activities",
-    text: "Build memory, focus and thinking skills.",
+    title: "Try me!",
+    text: "Free Samples",
     color: "bg-sun",
+    to: "/resources?level=tryme",
   },
   {
     icon: "🧩",
-    title: "Logic & Puzzle Challenges",
-    text: "Encourage problem-solving and reasoning.",
+    title: "Level 1",
+    text: "Level 1 Beginner",
     color: "bg-sky",
+    to: "/resources?level=level1",
   },
   {
     icon: "🎯",
-    title: "Focus & Attention Training",
-    text: "Improve concentration through fun tasks.",
+    title: "Level 2",
+    text: "Intermediate",
     color: "bg-leaf",
+    to: "/resources?level=level2",
   },
   {
     icon: "🚀",
-    title: "Brain Development Workbooks",
-    text: "Printable PDF activities for growing minds.",
+    title: "Level 3",
+    text: "Advanced",
     color: "bg-mango",
+    to: "/resources?level=level3",
   },
 ];
 
@@ -116,23 +120,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <h2 className="text-center font-display text-3xl text-sky-800">
-          Fun brain challenges they will love
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((item) => (
-            <article
-              key={item.title}
-              className={`${item.color} rounded-3xl p-5 text-sky-950 shadow-md`}
-            >
-              <p className="text-3xl">{item.icon}</p>
-              <h3 className="mt-2 font-display text-xl">{item.title}</h3>
-              <p className="mt-2 text-sm font-semibold">{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
         <img
@@ -162,6 +150,25 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         <h2 className="text-center font-display text-3xl text-sky-800">
+          Fun brain challenges they will love
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((item) => (
+            <Link
+              key={item.title}
+              to={item.to}
+              className={`${item.color} rounded-3xl p-5 text-sky-950 shadow-md transition hover:-translate-y-1 hover:shadow-lg`}
+            >
+              <p className="text-3xl">{item.icon}</p>
+              <h3 className="mt-2 font-display text-xl">{item.title}</h3>
+              <p className="mt-2 text-sm font-semibold">{item.text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* <section className="mx-auto max-w-6xl px-4 py-8">
+        <h2 className="text-center font-display text-3xl text-sky-800">
           A joyful learning journey
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
@@ -178,7 +185,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto mb-8 max-w-6xl px-4 py-8">
         <h2 className="text-center font-display text-3xl text-sky-800">

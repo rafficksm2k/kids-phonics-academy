@@ -1,15 +1,12 @@
 import mongoose from 'mongoose';
 
 export const PRODUCT_CATEGORIES = ['phonics', 'brain-exercise'];
+export const SUBCATEGORY_BY_CATEGORY = {
+  'brain-exercise': ['tryme', 'level1', 'level2', 'level3', 'age4to6', 'age6to8', 'age8plus'],
+  phonics: ['basic', 'advanced']
+};
 export const PRODUCT_SUBCATEGORIES = [
-  'basic',
-  'advanced',
-  'level1',
-  'level2',
-  'level3',
-  'age4to6',
-  'age6to8',
-  'age8plus'
+  ...new Set(Object.values(SUBCATEGORY_BY_CATEGORY).flat())
 ];
 
 const productSchema = new mongoose.Schema(

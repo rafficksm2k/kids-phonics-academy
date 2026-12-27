@@ -52,6 +52,7 @@ export const api = {
     return request(`/products?${query}`);
   },
   getProduct: (id) => request(`/products/${id}`),
+  freeDownload: (id) => request(`/products/${id}/free-download`),
   createStripeCheckout: (body) =>
     request('/payments/stripe/create-checkout', { method: 'POST', body: JSON.stringify(body) }),
   confirmStripe: (sessionId) => request(`/payments/stripe/confirm?session_id=${sessionId}`),
