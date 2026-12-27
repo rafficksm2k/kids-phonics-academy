@@ -1,3 +1,4 @@
+import archiver from 'archiver';
 import { Order } from '../models/Order.js';
 import { Product, BUNDLE_LEVELS } from '../models/Product.js';
 import { DownloadEvent } from '../models/DownloadEvent.js';
@@ -13,6 +14,7 @@ async function filesForProduct(product) {
     return [
       {
         url: signedPdfUrl(product.pdfUrl),
+        sourceUrl: product.pdfUrl,
         fileName: `${product.productCode}.pdf`,
         title: product.title,
         productId: product._id,
@@ -32,6 +34,7 @@ async function filesForProduct(product) {
     .filter((item) => item?.pdfUrl)
     .map((item) => ({
       url: signedPdfUrl(item.pdfUrl),
+      sourceUrl: item.pdfUrl,
       fileName: `${item.productCode}.pdf`,
       title: item.title,
       productId: item._id,
@@ -66,6 +69,33 @@ export async function downloadPdf(req, res, next) {
     const files = await filesForProduct(product);
     if (!files.length) {
       return res.status(404).json({ message: 'PDF is not available yet' });
+    }
+
+    if (String(req.query.format || '') === 'zip' && files.length > 1) {
+      order.downloadCount += 1;
+      await order.save();
+      await bumpAnalytics(product._id, 'downloads');
+      await DownloadEvent.create({
+        orderId: order.orderId,
+        productId: product._id,
+        productCode: product.productCode,
+        productTitle: product.title,
+        category: product.category || '',
+        customerEmail: order.customerEmail
+      });
+      const zipName = `${String(product.productCode || 'workbooks').replace(/[^\w.-]+/g, '_')}.zip`;
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="${zipName}"`);
+      const archive = archiver('zip', { zlib: { level: 9 } });
+      archive.on('error', (error) => next(error));
+      archive.pipe(res);
+      for (const file of files) {
+        const response = await fetch(file.sourceUrl || file.url);
+        if (!response.ok) continue;
+        archive.append(Buffer.from(await response.arrayBuffer()), { name: file.fileName });
+      }
+      await archive.finalize();
+      return;
     }
 
     order.downloadCount += 1;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { api } from '../api/client';
+import { api, apiBase } from '../api/client';
 
 function filesFrom(download) {
   if (download.files?.length) return download.files;
@@ -115,15 +115,22 @@ export default function PaymentSuccess() {
                     Download {file.title || file.fileName}
                   </a>
                 ))}
+                <a
+                  href={`${apiBase()}/download/${encodeURIComponent(state.download.token || token)}?format=zip`}
+                  className="rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+                >
+                  Download all {files.length} PDFs (ZIP)
+                </a>
               </div>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => openFiles(state.download)}
-              className="mt-4 inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
-            >
-              {files.length > 1 ? `Download all ${files.length} PDFs` : 'Secure Download'}
-            </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openFiles(state.download)}
+                className="mt-4 inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+              >
+                Secure Download
+              </button>
+            )}
           </>
         ) : null}
         {!state.loading && (state.download?.token || token) && !files.length ? (

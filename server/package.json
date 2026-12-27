@@ -12,6 +12,7 @@
     "admin:set-credentials": "node src/scripts/set-admin.js"
   },
   "dependencies": {
+    "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.7.0",
     "cors": "^2.8.5",
