@@ -1,14 +1,14 @@
 import { createRequire } from 'node:module';
 import { Order } from '../models/Order.js';
-
-const require = createRequire(import.meta.url);
-const archiver = require('archiver');
 import { Product, BUNDLE_LEVELS } from '../models/Product.js';
 import { DownloadEvent } from '../models/DownloadEvent.js';
 import { signedPdfUrl } from '../config/cloudinary.js';
 import { bumpAnalytics } from '../utils/analytics.js';
 import { verifyDownloadToken } from '../utils/downloadToken.js';
 import { env } from '../config/env.js';
+
+const require = createRequire(import.meta.url);
+const JSZip = require('jszip');
 
 async function filesForProduct(product) {
   const levels = BUNDLE_LEVELS[product.subCategory];
@@ -19,9 +19,7 @@ async function filesForProduct(product) {
         url: signedPdfUrl(product.pdfUrl),
         sourceUrl: product.pdfUrl,
         fileName: `${product.productCode}.pdf`,
-        title: product.title,
-        productId: product._id,
-        productCode: product.productCode
+        title: product.title
       }
     ];
   }
@@ -39,9 +37,7 @@ async function filesForProduct(product) {
       url: signedPdfUrl(item.pdfUrl),
       sourceUrl: item.pdfUrl,
       fileName: `${item.productCode}.pdf`,
-      title: item.title,
-      productId: item._id,
-      productCode: item.productCode
+      title: item.title
     }));
   if (files.length < levels.length) {
     const missing = levels.filter((level) => !byLevel.get(level)?.pdfUrl);
@@ -51,6 +47,36 @@ async function filesForProduct(product) {
     });
   }
   return files;
+}
+
+async function fetchPdfBuffer(file) {
+  const urls = [file.sourceUrl, file.url].filter(Boolean);
+  for (const url of urls) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        return Buffer.from(await response.arrayBuffer());
+      }
+      console.warn('[download] PDF fetch failed', url, response.status);
+    } catch (error) {
+      console.warn('[download] PDF fetch error', url, error.message);
+    }
+  }
+  return null;
+}
+
+async function recordDownload(order, product) {
+  order.downloadCount += 1;
+  await order.save();
+  await bumpAnalytics(product._id, 'downloads');
+  await DownloadEvent.create({
+    orderId: order.orderId,
+    productId: product._id,
+    productCode: product.productCode,
+    productTitle: product.title,
+    category: product.category || '',
+    customerEmail: order.customerEmail
+  });
 }
 
 export async function downloadPdf(req, res, next) {
@@ -75,44 +101,30 @@ export async function downloadPdf(req, res, next) {
     }
 
     if (String(req.query.format || '') === 'zip' && files.length > 1) {
-      order.downloadCount += 1;
-      await order.save();
-      await bumpAnalytics(product._id, 'downloads');
-      await DownloadEvent.create({
-        orderId: order.orderId,
-        productId: product._id,
-        productCode: product.productCode,
-        productTitle: product.title,
-        category: product.category || '',
-        customerEmail: order.customerEmail
-      });
+      const zip = new JSZip();
+      let added = 0;
+      for (const file of files) {
+        const buffer = await fetchPdfBuffer(file);
+        if (!buffer) continue;
+        const name = `${added + 1}-${file.fileName}`;
+        zip.file(name, buffer);
+        added += 1;
+      }
+      if (!added) {
+        return res.status(502).json({
+          message: 'Could not fetch the PDFs for this pack. Use the individual download buttons.'
+        });
+      }
+      const zipBuffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+      await recordDownload(order, product);
       const zipName = `${String(product.productCode || 'workbooks').replace(/[^\w.-]+/g, '_')}.zip`;
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${zipName}"`);
-      const archive = archiver('zip', { zlib: { level: 9 } });
-      archive.on('error', (error) => next(error));
-      archive.pipe(res);
-      for (const file of files) {
-        const response = await fetch(file.sourceUrl || file.url);
-        if (!response.ok) continue;
-        archive.append(Buffer.from(await response.arrayBuffer()), { name: file.fileName });
-      }
-      await archive.finalize();
-      return;
+      res.setHeader('Content-Length', String(zipBuffer.length));
+      return res.end(zipBuffer);
     }
 
-    order.downloadCount += 1;
-    await order.save();
-    await bumpAnalytics(product._id, 'downloads');
-    await DownloadEvent.create({
-      orderId: order.orderId,
-      productId: product._id,
-      productCode: product.productCode,
-      productTitle: product.title,
-      category: product.category || '',
-      customerEmail: order.customerEmail
-    });
-
+    await recordDownload(order, product);
     res.json({
       url: files[0].url,
       fileName: files[0].fileName,
@@ -121,12 +133,14 @@ export async function downloadPdf(req, res, next) {
       files
     });
   } catch (error) {
-    console.warn('[download] 401 from server/src/controllers/downloadController.js (JWT download token, not Razorpay verify)', {
-      original: error.message
-    });
-    error.details = env.isDev ? { original: error.message, file: 'server/src/controllers/downloadController.js' } : undefined;
-    error.status = 401;
-    error.message = 'Invalid or expired download link';
+    const jwtError = error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError';
+    console.warn('[download] failed', { original: error.message, jwtError });
+    if (res.headersSent) return;
+    if (jwtError) {
+      error.status = 401;
+      error.message = 'Invalid or expired download link';
+      error.details = env.isDev ? { original: error.message } : undefined;
+    }
     next(error);
   }
 }
