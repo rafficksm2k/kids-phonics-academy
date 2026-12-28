@@ -12,7 +12,6 @@
     "admin:set-credentials": "node src/scripts/set-admin.js"
   },
   "dependencies": {
-    "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.7.0",
     "cors": "^2.8.5",
@@ -21,6 +20,7 @@
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
+    "jszip": "^3.10.2",
     "mongoose": "^8.18.0",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
