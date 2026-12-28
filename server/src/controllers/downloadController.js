@@ -1,5 +1,8 @@
-import archiver from 'archiver';
+import { createRequire } from 'node:module';
 import { Order } from '../models/Order.js';
+
+const require = createRequire(import.meta.url);
+const archiver = require('archiver');
 import { Product, BUNDLE_LEVELS } from '../models/Product.js';
 import { DownloadEvent } from '../models/DownloadEvent.js';
 import { signedPdfUrl } from '../config/cloudinary.js';
