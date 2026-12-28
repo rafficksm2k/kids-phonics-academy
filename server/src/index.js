@@ -45,7 +45,11 @@ app.use(
     credentials: true
   })
 );
-app.use(morgan('dev'));
+app.use(
+  morgan('dev', {
+    skip: (req) => req.path === '/api/health'
+  })
+);
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
