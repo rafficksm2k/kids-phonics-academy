@@ -53,16 +53,14 @@ export default function Home() {
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2">
         <div>
-          <p className="inline-block rounded-full bg-sun px-4 py-1 text-sm font-extrabold text-sky-900">
-            Brain development activities for curious kids
-          </p>
-          <h1 className="mt-4 font-display text-4xl leading-tight text-sky-800 sm:text-6xl">
-            Unlock Your Child's Potential
-          </h1>
+          {/* <p className="inline-block rounded-full bg-sun px-4 py-1 text-sm font-extrabold text-sky-900">
+          Playful Activities for Curious Kids
+          </p> */}
+          <h5 className="mt-4 font-display text-4xl leading-tight text-sky-800 sm:text-6xl">
+          Playful Activities for Curious Kids
+          </h5>
           <p className="mt-4 max-w-xl text-lg text-slate-700">
-            Discover engaging brain gym activities, cognitive development
-            worksheets and creative learning resources designed to strengthen
-            memory, focus, concentration and problem-solving skills.
+          From quick brain warm-ups to exciting hands-on challenges, discover a collection of screen-free printable activities that encourage focus, coordination, logical thinking and joyful learning.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -104,7 +102,7 @@ export default function Home() {
           </h2>
           <p className="mt-4 text-slate-700">
             Preethi's Playful Mind is a learning platform that helps children
-            think, learn, focus, explore and grow. Our playful PDF workbooks
+            think, explore, discover and grow. Our playful PDF workbooks
             turn brain training into a game — with memory activities,
             concentration exercises and critical-thinking challenges designed
             for young minds.
@@ -159,7 +157,7 @@ export default function Home() {
         </div>
       </section> */}
 
-      <section className="mx-auto mb-8 max-w-6xl px-4 py-8">
+      {/* <section className="mx-auto mb-8 max-w-6xl px-4 py-8">
         <h2 className="text-center font-display text-3xl text-sky-800">
           Happy voices
         </h2>
@@ -176,7 +174,7 @@ export default function Home() {
             </blockquote>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto mb-8 max-w-4xl overflow-hidden rounded-[2rem] bg-leaf px-6 py-8 text-center text-white shadow-xl">
         <h2 className="font-display text-3xl">
