@@ -52,11 +52,11 @@ export default function Home() {
   return (
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           {/* <p className="inline-block rounded-full bg-sun px-4 py-1 text-sm font-extrabold text-sky-900">
           Playful Activities for Curious Kids
           </p> */}
-          <h5 className="mt-4 font-display text-4xl leading-tight text-sky-800 sm:text-6xl">
+          <h5 className="mt-4 max-w-full font-display text-3xl leading-tight text-sky-800 sm:text-4xl lg:whitespace-nowrap lg:text-[2.2rem]">
           Playful Activities for Curious Kids
           </h5>
           <div className="mt-4 max-w-xl space-y-3 text-lg text-slate-700">
@@ -88,18 +88,18 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="relative overflow-hidden">
-          <div className="blob absolute -left-6 -top-6 h-40 w-40 bg-sun/70" />
-          <div className="blob absolute -bottom-8 -right-4 h-36 w-36 bg-leaf/60" />
+        <div className="relative">
+          <div className="blob pointer-events-none absolute -left-6 -top-6 h-40 w-40 bg-sun/70" />
+          <div className="blob pointer-events-none absolute -bottom-8 -right-4 h-36 w-36 bg-leaf/60" />
           {heroImage ? (
             <img
               src={heroImage}
               alt="Children exploring colourful brain-building activities"
-              className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] border-8 border-white object-cover shadow-2xl"
+              className="relative z-10 h-auto w-full object-contain shadow-2xl"
             />
           ) : (
             <div
-              className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] border-8 border-white bg-sky-100 shadow-2xl"
+              className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] bg-sky-100 shadow-2xl"
               aria-hidden="true"
             />
           )}
