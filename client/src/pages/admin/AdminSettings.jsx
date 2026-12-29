@@ -65,6 +65,29 @@ export default function AdminSettings() {
     }
   }
 
+  function persistPublicCache(saved) {
+    try {
+      localStorage.setItem('ppm-site-settings', JSON.stringify(saved));
+    } catch {
+      /* ignore quota / private mode */
+    }
+  }
+
+  async function removeImage(field) {
+    const next = { ...form, [field]: '' };
+    setForm(next);
+    setStatus('');
+    setError('');
+    try {
+      const saved = await adminApi.saveSettings(next);
+      setForm((current) => ({ ...current, ...saved }));
+      persistPublicCache(saved);
+      setStatus('Image removed.');
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   async function upload(kind, file) {
     setUploading(kind);
     try {
@@ -85,6 +108,7 @@ export default function AdminSettings() {
     try {
       const saved = await adminApi.saveSettings(form);
       setForm((current) => ({ ...current, ...saved }));
+      persistPublicCache(saved);
       setStatus('Settings saved.');
     } catch (err) {
       setError(err.message);
@@ -134,9 +158,33 @@ export default function AdminSettings() {
       <Field label="Phone Number" value={form.phoneNumber} onChange={(v) => setForm({ ...form, phoneNumber: v })} />
       <Field label="Facebook URL" value={form.facebookUrl} onChange={(v) => setForm({ ...form, facebookUrl: v })} />
       <Field label="Instagram URL" value={form.instagramUrl} onChange={(v) => setForm({ ...form, instagramUrl: v })} />
-      <FileDropzone label="Logo" accept="image/*" hint="Square logo works best" previewUrl={form.logoUrl} busy={uploading === 'logo'} onFile={(file) => upload('logo', file)} />
-      <FileDropzone label="Hero Banner" accept="image/*" hint="Wide banner for the homepage" previewUrl={form.heroBannerUrl} busy={uploading === 'banner'} onFile={(file) => upload('banner', file)} />
-      <FileDropzone label="Building strong banner" accept="image/*" hint="Image for the Building strong thinking skills section" previewUrl={form.puzzleImageUrl} busy={uploading === 'puzzle'} onFile={(file) => upload('puzzle', file)} />
+      <FileDropzone
+        label="Logo"
+        accept="image/*"
+        hint="Square logo works best"
+        previewUrl={form.logoUrl}
+        busy={uploading === 'logo'}
+        onFile={(file) => upload('logo', file)}
+        onRemove={() => removeImage('logoUrl')}
+      />
+      <FileDropzone
+        label="Hero Banner"
+        accept="image/*"
+        hint="Wide banner for the homepage"
+        previewUrl={form.heroBannerUrl}
+        busy={uploading === 'banner'}
+        onFile={(file) => upload('banner', file)}
+        onRemove={() => removeImage('heroBannerUrl')}
+      />
+      <FileDropzone
+        label="Building strong banner"
+        accept="image/*"
+        hint="Image for the Building strong thinking skills section"
+        previewUrl={form.puzzleImageUrl}
+        busy={uploading === 'puzzle'}
+        onFile={(file) => upload('puzzle', file)}
+        onRemove={() => removeImage('puzzleImageUrl')}
+      />
       <label className="block text-sm font-bold">
         Footer Text
         <textarea className="mt-1 w-full rounded-xl border px-3 py-2" rows="3" value={form.footerText} onChange={(e) => setForm({ ...form, footerText: e.target.value })} />

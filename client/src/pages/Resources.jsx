@@ -7,6 +7,7 @@ import PreviewModal from '../components/PreviewModal';
 import CheckoutModal from '../components/CheckoutModal';
 import ResourceHubCard from '../components/ResourceHubCard';
 import { LEVEL_BLOCKS } from '../config/levels';
+import resourceHub from '../assets/images/resource.webp';
 
 const PAGE_SIZE = 12;
 
@@ -129,7 +130,7 @@ export default function Resources() {
       <ResourceHubCard
         title="Brain Exercise Resources"
         description="Improve concentration, memory and thinking skills. Choose Try Me for a free sample, a single level, or an offer pack (Level 1+2, 1+3, 2+3, or 1+2+3) to download several PDFs after one payment."
-        image="https://res.cloudinary.com/t1tk69nn/image/upload/v1791121722/activity.jpg"
+        image={resourceHub}
         imageAlt="Children doing colourful brain gym and cognitive play"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/client";
 import { useSiteSettings } from "../hooks/useSiteSettings";
-import contactPhoto from "../assets/images/contact.jpg";
+import contactPhoto from "../assets/images/contact.webp";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

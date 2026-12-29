@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useSiteSettings } from "../hooks/useSiteSettings";
 import { LEVEL_BLOCKS } from "../config/levels";
 import brainGym from "../assets/images/brain_gym.webp";
-import puzzle from "../assets/images/puzzle.jpg";
+import activity from "../assets/images/activity.webp";
 
 const journey = [
   {
@@ -47,8 +47,8 @@ const testimonials = [
 
 export default function Home() {
   const settings = useSiteSettings();
-  const heroImage = settings.heroBannerUrl || brainGym;
-  const puzzleImage = settings.puzzleImageUrl || puzzle;
+  const heroImage = settings.heroBannerUrl || (settings.ready ? brainGym : "");
+  const activityImage = settings.puzzleImageUrl || (settings.ready ? activity : "");
   return (
     <div>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 lg:grid-cols-2">
@@ -80,22 +80,33 @@ export default function Home() {
         <div className="relative overflow-hidden">
           <div className="blob absolute -left-6 -top-6 h-40 w-40 bg-sun/70" />
           <div className="blob absolute -bottom-8 -right-4 h-36 w-36 bg-leaf/60" />
-          <img
-            src={heroImage}
-            alt="Children exploring colourful brain-building activities"
-            className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] border-8 border-white object-cover shadow-2xl"
-          />
+          {heroImage ? (
+            <img
+              src={heroImage}
+              alt="Children exploring colourful brain-building activities"
+              className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] border-8 border-white object-cover shadow-2xl"
+            />
+          ) : (
+            <div
+              className="relative z-10 aspect-[4/3] w-full rounded-[2.5rem] border-8 border-white bg-sky-100 shadow-2xl"
+              aria-hidden="true"
+            />
+          )}
         </div>
       </section>
 
       
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
-        <img
-          src={puzzleImage}
-          alt="Child building thinking skills through play"
-          className="w-full h-auto object-contain"
-        />
+        {activityImage ? (
+          <img
+            src={activityImage}
+            alt="Child building thinking skills through play"
+            className="h-auto w-full object-contain"
+          />
+        ) : (
+          <div className="min-h-64 w-full rounded-3xl bg-sky-100" aria-hidden="true" />
+        )}
         <div className="rounded-[2rem] bg-white p-8 shadow-xl">
           <h2 className="font-display text-3xl text-sky-800">
             Building strong thinking skills
