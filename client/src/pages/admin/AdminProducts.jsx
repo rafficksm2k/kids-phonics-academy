@@ -117,7 +117,16 @@ export default function AdminProducts() {
                 <td className="p-3 font-bold">{product.title}</td>
                 <td className="p-3">{LABELS[product.category] || product.category}</td>
                 <td className="p-3">{LABELS[product.subCategory] || product.subCategory}</td>
-                <td className="p-3">{/* €{product.priceEUR} / */}₹{product.priceINR}</td>
+                <td className="p-3">
+                  {Number(product.originalPriceINR) > Number(product.priceINR) ? (
+                    <span>
+                      <span className="text-red-600 line-through">₹{product.originalPriceINR}</span>{' '}
+                      <span className="font-bold text-leaf">₹{product.priceINR}</span>
+                    </span>
+                  ) : (
+                    <>₹{product.priceINR}</>
+                  )}
+                </td>
                 <td className="p-3">{product.downloads}</td>
                 <td className="p-3">{product.views}</td>
                 <td className="p-3">{/* €{product.revenue?.EUR || 0} / */}₹{product.revenue?.INR || 0}</td>

@@ -1,4 +1,5 @@
 import { BUNDLE_LEVELS } from '../config/levels';
+import PriceTag from './PriceTag';
 
 const SUBCATEGORY_LABELS = {
   basic: 'Basic',
@@ -42,14 +43,14 @@ export default function ProductCard({ product, onPreview, onBuy, onFreeDownload 
           <div className="rounded-2xl bg-leaf/15 px-3 py-2 text-sm font-extrabold text-leaf">Free download</div>
         ) : isBundle ? (
           <div className="rounded-2xl bg-mango/15 px-3 py-2 text-sm">
-            <p className="font-extrabold text-mango">Offer price ₹{Number(product.priceINR).toFixed(0)}</p>
+            <PriceTag product={product} className="text-sm" />
             <p className="mt-1 text-xs font-semibold text-slate-600">
               Pay once, then download {bundleLevels.length} PDFs in one click.
             </p>
           </div>
         ) : (
-          <div className="flex items-center justify-between rounded-2xl bg-amber-50 px-3 py-2 text-sm font-extrabold">
-            <span className="text-leaf">₹{Number(product.priceINR).toFixed(0)}</span>
+          <div className="rounded-2xl bg-amber-50 px-3 py-2 text-sm">
+            <PriceTag product={product} className="text-sm" />
           </div>
         )}
         {isFree ? (

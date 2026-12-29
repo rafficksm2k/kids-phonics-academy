@@ -11,6 +11,7 @@ const EMPTY = {
   category: 'brain-exercise',
   subCategory: 'level1',
   priceINR: 0,
+  originalPriceINR: 0,
   priceEUR: 0,
   thumbnailUrl: '',
   pdfUrl: '',
@@ -91,7 +92,8 @@ export default function AdminProductForm() {
       const payload = {
         ...form,
         priceEUR: Number(form.priceEUR),
-        priceINR: Number(form.priceINR)
+        priceINR: Number(form.priceINR),
+        originalPriceINR: Number(form.originalPriceINR)
       };
       if (id) await adminApi.updateProduct(id, payload);
       else await adminApi.createProduct(payload);
@@ -132,7 +134,18 @@ export default function AdminProductForm() {
             ))}
           </select>
         </label>
-        <Field label="Price INR" type="number" value={form.priceINR} onChange={(v) => setField('priceINR', v)} />
+        <Field
+          label="Original price (INR)"
+          type="number"
+          value={form.originalPriceINR}
+          onChange={(v) => setField('originalPriceINR', v)}
+        />
+        <Field
+          label="Offer price (INR)"
+          type="number"
+          value={form.priceINR}
+          onChange={(v) => setField('priceINR', v)}
+        />
         {/* <Field label="Price EUR" type="number" value={form.priceEUR} onChange={(v) => setField('priceEUR', v)} /> */}
       </div>
       <FileDropzone
