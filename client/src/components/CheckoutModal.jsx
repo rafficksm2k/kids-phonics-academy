@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, apiBase } from '../api/client';
 import { BUNDLE_LEVELS } from '../config/levels';
 
@@ -9,6 +9,8 @@ export default function CheckoutModal({ product, onClose }) {
   const [customerEmail, setCustomerEmail] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const paymentLock = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,6 +93,9 @@ export default function CheckoutModal({ product, onClose }) {
         order_id: order.razorpayOrderId,
         prefill: { name: customerName, email: customerEmail },
         handler: async (response) => {
+          paymentLock.current = true;
+          setVerifying(true);
+          setBusy(true);
           try {
             const result = await api.verifyRazorpay({
               orderId: order.orderId,
@@ -98,13 +103,23 @@ export default function CheckoutModal({ product, onClose }) {
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature
             });
-            window.location.href = `/payment/success?token=${encodeURIComponent(result.token)}&orderId=${encodeURIComponent(result.orderId)}`;
+            window.location.assign(
+              `/payment/success?token=${encodeURIComponent(result.token)}&orderId=${encodeURIComponent(result.orderId)}`
+            );
           } catch (err) {
             const params = new URLSearchParams({
               reason: 'verify',
               description: err.message || 'Verification failed'
             });
-            window.location.href = `/payment/failed?${params.toString()}`;
+            window.location.assign(`/payment/failed?${params.toString()}`);
+          }
+        },
+        modal: {
+          ondismiss() {
+            if (!paymentLock.current) {
+              setBusy(false);
+              setVerifying(false);
+            }
           }
         }
       };
@@ -121,45 +136,57 @@ export default function CheckoutModal({ product, onClose }) {
           step: error.step || '',
           httpStatus: String(error.status || '')
         });
-        window.location.href = `/payment/failed?${params.toString()}`;
+        window.location.assign(`/payment/failed?${params.toString()}`);
       });
       checkout.open();
-      setBusy(false);
     } catch (err) {
       setError(err.message);
       setBusy(false);
     }
   }
 
+  const locked = busy || verifying;
+
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4">
+    <div className="fixed inset-0 z-[200] grid place-items-center bg-slate-900/50 p-4">
       <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
-        <h3 className="font-display text-2xl text-sky-800">Buy {product.title}</h3>
-        <p className="mt-1 text-sm text-slate-600">
-          {BUNDLE_LEVELS[product.subCategory]
-            ? `Offer pack: pay once and download ${BUNDLE_LEVELS[product.subCategory].length} PDFs after payment.`
-            : 'No account needed. Pay in INR with Razorpay.'}
-        </p>
-        <label className="mt-4 block text-sm font-bold">
-          Name
-          <input
-            className="mt-1 w-full rounded-2xl border-2 border-sky-100 px-3 py-2"
-            value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
-          />
-        </label>
-        <label className="mt-3 block text-sm font-bold">
-          Email
-          <input
-            type="email"
-            className="mt-1 w-full rounded-2xl border-2 border-sky-100 px-3 py-2"
-            value={customerEmail}
-            onChange={(e) => setCustomerEmail(e.target.value)}
-          />
-        </label>
-        {error ? <p className="mt-3 text-sm font-bold text-red-600">{error}</p> : null}
-        <div className="mt-5 grid gap-2">
-          {/* <button
+        {verifying ? (
+          <div className="py-6 text-center">
+            <h3 className="font-display text-2xl text-sky-800">Payment received</h3>
+            <p className="mt-3 font-semibold text-slate-600">
+              Preparing your secure download. Please wait — do not close this window.
+            </p>
+          </div>
+        ) : (
+          <>
+            <h3 className="font-display text-2xl text-sky-800">Buy {product.title}</h3>
+            <p className="mt-1 text-sm text-slate-600">
+              {BUNDLE_LEVELS[product.subCategory]
+                ? `Offer pack: pay once and download ${BUNDLE_LEVELS[product.subCategory].length} PDFs after payment.`
+                : 'No account needed. Pay in INR with Razorpay.'}
+            </p>
+            <label className="mt-4 block text-sm font-bold">
+              Name
+              <input
+                className="mt-1 w-full rounded-2xl border-2 border-sky-100 px-3 py-2"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                disabled={locked}
+              />
+            </label>
+            <label className="mt-3 block text-sm font-bold">
+              Email
+              <input
+                type="email"
+                className="mt-1 w-full rounded-2xl border-2 border-sky-100 px-3 py-2"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+                disabled={locked}
+              />
+            </label>
+            {error ? <p className="mt-3 text-sm font-bold text-red-600">{error}</p> : null}
+            <div className="mt-5 grid gap-2">
+              {/* <button
             type="button"
             disabled={busy}
             onClick={payStripe}
@@ -167,18 +194,25 @@ export default function CheckoutModal({ product, onClose }) {
           >
             Pay €{Number(product.priceEUR).toFixed(2)} with Stripe
           </button> */}
-          <button
-            type="button"
-            disabled={busy}
-            onClick={payRazorpay}
-            className="rounded-2xl bg-leaf py-3 font-extrabold text-white"
-          >
-            Pay ₹{Number(product.priceINR).toFixed(0)} with Razorpay
-          </button>
-          <button type="button" onClick={onClose} className="rounded-2xl bg-slate-100 py-3 font-bold">
-            Cancel
-          </button>
-        </div>
+              <button
+                type="button"
+                disabled={locked}
+                onClick={payRazorpay}
+                className="rounded-2xl bg-leaf py-3 font-extrabold text-white disabled:opacity-60"
+              >
+                {busy ? 'Opening Razorpay…' : `Pay ₹${Number(product.priceINR).toFixed(0)} with Razorpay`}
+              </button>
+              <button
+                type="button"
+                disabled={locked}
+                onClick={onClose}
+                className="rounded-2xl bg-slate-100 py-3 font-bold disabled:opacity-60"
+              >
+                Cancel
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
