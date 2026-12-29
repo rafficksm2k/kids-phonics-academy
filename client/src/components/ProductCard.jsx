@@ -61,16 +61,14 @@ export default function ProductCard({ product, onPreview, onBuy, onFreeDownload 
             Download
           </button>
         ) : (
-          <div className={`grid gap-2 ${isBundle ? '' : 'grid-cols-2'}`}>
-            {isBundle ? null : (
-              <button
-                type="button"
-                onClick={() => onPreview(product)}
-                className="rounded-2xl bg-sky px-3 py-2 font-bold text-white transition hover:brightness-110"
-              >
-                Preview
-              </button>
-            )}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => onPreview(product)}
+              className="rounded-2xl bg-sky px-3 py-2 font-bold text-white transition hover:brightness-110"
+            >
+              Preview
+            </button>
             <button
               type="button"
               onClick={() => onBuy(product)}

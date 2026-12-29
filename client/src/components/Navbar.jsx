@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import BrandMark from './BrandMark';
 import { useSiteSettings } from '../hooks/useSiteSettings';
+import defaultLogo from '../assets/images/logo.webp';
 
 const links = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,7 @@ const links = [
 
 export default function Navbar() {
   const settings = useSiteSettings();
+  const logoSrc = settings.logoUrl || (settings.ready ? defaultLogo : '');
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
@@ -23,8 +25,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b-4 border-mango bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4">
         <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
-          {settings.logoUrl ? (
-            <img src={settings.logoUrl} alt="" className="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-md sm:h-12 sm:w-12" />
+          {logoSrc ? (
+            <img src={logoSrc} alt="" className="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-md sm:h-12 sm:w-12" />
           ) : (
             <BrandMark className="h-10 w-10 shrink-0 sm:h-12 sm:w-12" />
           )}

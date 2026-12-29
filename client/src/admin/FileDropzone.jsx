@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function FileDropzone({ label, accept, hint, onFile, previewUrl, busy }) {
+export default function FileDropzone({ label, accept, hint, onFile, previewUrl, busy, onRemove }) {
   const [drag, setDrag] = useState(false);
 
   function pick(file) {
@@ -31,6 +31,19 @@ export default function FileDropzone({ label, accept, hint, onFile, previewUrl, 
         ) : (
           <img src={previewUrl} alt="" className="mx-auto mt-3 h-24 rounded-xl object-cover" />
         )
+      ) : null}
+      {previewUrl && onRemove ? (
+        <button
+          type="button"
+          className="mt-3 rounded-xl bg-red-50 px-4 py-2 text-sm font-extrabold text-red-700 hover:bg-red-100"
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onRemove();
+          }}
+        >
+          Remove image
+        </button>
       ) : null}
       <input
         type="file"
