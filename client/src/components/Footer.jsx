@@ -31,9 +31,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/20">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 pb-16 pt-5 sm:flex-row sm:items-center sm:py-5">
           <p className="text-sm text-sky-100">© {year} {settings.academyName || "Preethi's Playful Mind"}. All rights reserved.</p>
-          <SocialLinks facebookUrl={settings.facebookUrl} instagramUrl={settings.instagramUrl} />
+          <SocialLinks
+            className="justify-start"
+            facebookUrl={settings.facebookUrl}
+            instagramUrl={settings.instagramUrl}
+          />
         </div>
       </div>
     </footer>

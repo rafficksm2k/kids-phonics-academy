@@ -59,21 +59,32 @@ export default function Home() {
           <h5 className="mt-4 font-display text-4xl leading-tight text-sky-800 sm:text-6xl">
           Playful Activities for Curious Kids
           </h5>
-          <p className="mt-4 max-w-xl text-lg text-slate-700">
-          From quick brain warm-ups to exciting hands-on challenges, discover a collection of screen-free printable activities that encourage focus, coordination, logical thinking and joyful learning.
-          </p>
+          <div className="mt-4 max-w-xl space-y-3 text-lg text-slate-700">
+            <p>
+              Engaging, hands-on activities that encourage focus, coordination and logical thinking
+              through meaningful play.
+            </p>
+            <p>
+              From simple brain warm-ups to exciting challenges, discover fun and engaging ways to
+              keep young minds active and away from screens.
+            </p>
+            <p>
+              Short on time or looking for an easy way to recreate these activities at home? Explore
+              our ready-to-print activity packs and get started with ease.
+            </p>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/resources"
               className="rounded-full bg-mango px-6 py-3 font-extrabold text-white shadow-lg"
             >
-              Browse Resources
+              Explore Activities
             </Link>
             <Link
-              to="/contact"
+              to="/resources?level=tryme"
               className="rounded-full bg-sky px-6 py-3 font-extrabold text-white shadow-lg"
             >
-              Contact Us
+              Try for Free
             </Link>
           </div>
         </div>
@@ -97,33 +108,45 @@ export default function Home() {
 
       
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2">
-        {activityImage ? (
-          <img
-            src={activityImage}
-            alt="Child building thinking skills through play"
-            className="h-auto w-full object-contain"
-          />
-        ) : (
-          <div className="min-h-64 w-full rounded-3xl bg-sky-100" aria-hidden="true" />
-        )}
-        <div className="rounded-[2rem] bg-white p-8 shadow-xl">
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-2 lg:items-stretch">
+        <div className="min-h-64 overflow-hidden rounded-[2rem] lg:h-full">
+          {activityImage ? (
+            <img
+              src={activityImage}
+              alt="Children exploring playful challenges and discoveries"
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <div className="h-full min-h-64 w-full bg-sky-100" aria-hidden="true" />
+          )}
+        </div>
+        <div className="h-full rounded-[2rem] bg-white p-6 shadow-xl sm:p-8">
           <h2 className="font-display text-3xl text-sky-800">
-            Building strong thinking skills
+            Little Challenges, Big Discoveries
           </h2>
-          <p className="mt-4 text-slate-700">
-            Preethi's Playful Mind is a learning platform that helps children
-            think, explore, discover and grow. Our playful PDF workbooks
-            turn brain training into a game — with memory activities,
-            concentration exercises and critical-thinking challenges designed
-            for young minds.
-          </p>
-          <p className="mt-3 text-slate-700">
-            Families use our packs for early cognitive development, visual
-            perception, logical thinking and creative learning through play.
-            Phonics resources are available too, as a secondary collection
-            inside Resources.
-          </p>
+          <div className="mt-4 space-y-3 text-slate-700">
+            <p>
+              At Preethi's Playful Mind, we believe that learning should be engaging, enjoyable and
+              free from pressure.
+            </p>
+            <p>
+              Our activities are thoughtfully designed for ages 3 and above to support
+              concentration, bilateral coordination, hand-eye coordination, visual perception and
+              problem-solving skills.
+            </p>
+            <p>
+              It's not about perfection, but about exploring new possibilities, enjoying the
+              challenge and progressing at your own pace.
+            </p>
+            <p>
+              With activities ranging from simple to challenging, everyone can explore at a level
+              that suits their abilities.
+            </p>
+            <p>
+              Each printable includes a QR code linked to a video demonstration, making it easy for
+              parents and educators to guide the activities.
+            </p>
+          </div>
         </div>
       </section>
 
