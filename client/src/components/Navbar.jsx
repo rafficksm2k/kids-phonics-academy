@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import BrandMark from './BrandMark';
 import { useSiteSettings } from '../hooks/useSiteSettings';
-import defaultLogo from '../assets/images/logo.webp';
+import defaultLogo from '../assets/images/logo.jpeg';
 
 const links = [
   { to: '/', label: 'Home' },
