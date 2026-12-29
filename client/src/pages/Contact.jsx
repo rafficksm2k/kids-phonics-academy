@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import { useSiteSettings } from "../hooks/useSiteSettings";
 import contactPhoto from "../assets/images/contact.webp";
@@ -9,9 +10,11 @@ export default function Contact() {
   const settings = useSiteSettings();
   const email = settings.contactEmail || "";
   const phone = settings.phoneNumber || "";
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
 
   function validate() {
@@ -29,22 +32,27 @@ export default function Contact() {
     event.preventDefault();
     if (!validate()) return;
     setBusy(true);
-    setStatus("");
+    setError("");
     try {
-      const result = await api.contact(form);
-      setStatus(result.message);
+      await api.contact(form);
       setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      setStatus(error.message);
+      setSent(true);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
   }
 
+  function goHome() {
+    setSent(false);
+    navigate("/");
+  }
+
   function onCancel() {
     setForm({ name: "", email: "", message: "" });
     setErrors({});
-    setStatus("");
+    setError("");
   }
 
   return (
@@ -109,9 +117,9 @@ export default function Contact() {
         {errors.message ? (
           <p className="text-sm font-bold text-red-600">{errors.message}</p>
         ) : null}
-        {status ? (
-          <p className="mt-3 rounded-2xl bg-leaf/20 p-3 font-bold text-leaf">
-            {status}
+        {error ? (
+          <p className="mt-3 rounded-2xl bg-red-100 p-3 font-bold text-red-700">
+            {error}
           </p>
         ) : null}
         <div className="mt-5 flex gap-3">
@@ -131,6 +139,36 @@ export default function Contact() {
           </button>
         </div>
       </form>
+      {sent ? (
+        <div className="fixed inset-0 z-[200] grid place-items-center bg-slate-900/50 p-4">
+          <div className="w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-2xl">
+            <h2 className="font-display text-3xl text-sky-800">Thank you for reaching out to us!</h2>
+            <p className="mt-4 text-slate-700">
+              We've received your message and are happy to help. We'll get back to you as soon as
+              possible, within 24 hours.
+            </p>
+            <p className="mt-3 text-slate-700">
+              Thank you for your patience. We look forward to assisting you!
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={goHome}
+                className="rounded-2xl bg-mango px-6 py-3 font-extrabold text-white"
+              >
+                OK
+              </button>
+              <button
+                type="button"
+                onClick={goHome}
+                className="rounded-2xl bg-sky px-6 py-3 font-extrabold text-white"
+              >
+                Go to home
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
