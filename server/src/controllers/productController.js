@@ -12,6 +12,7 @@ const PUBLIC_FIELDS = [
   'subCategory',
   'priceEUR',
   'priceINR',
+  'originalPriceINR',
   'thumbnailUrl',
   'active',
   'createdAt',

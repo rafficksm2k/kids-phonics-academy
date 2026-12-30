@@ -1,4 +1,4 @@
-# Preethi's Playful Mind
+# Preethi's Playful Minds
 
 Production-ready full-stack app for selling playful PDF workbooks for brain gym, cognitive development and phonics.
 

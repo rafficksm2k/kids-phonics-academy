@@ -14,7 +14,7 @@ export default function AdminSettings() {
   const [loginStatus, setLoginStatus] = useState('');
   const [loginError, setLoginError] = useState('');
   const [form, setForm] = useState({
-    academyName: "Preethi's Playful Mind",
+    academyName: "Preethi's Playful Minds",
     contactEmail: '',
     phoneNumber: '',
     facebookUrl: '',

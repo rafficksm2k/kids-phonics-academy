@@ -28,6 +28,7 @@ function pickProductFields(body) {
     'subCategory',
     'priceEUR',
     'priceINR',
+    'originalPriceINR',
     'thumbnailUrl',
     'pdfUrl',
     'featured',
@@ -40,6 +41,7 @@ function pickProductFields(body) {
   if (payload.subCategory) payload.subCategory = normalizeSubCategory(payload.subCategory);
   if (payload.priceEUR !== undefined) payload.priceEUR = Number(payload.priceEUR);
   if (payload.priceINR !== undefined) payload.priceINR = Number(payload.priceINR);
+  if (payload.originalPriceINR !== undefined) payload.originalPriceINR = Number(payload.originalPriceINR);
   if (payload.featured !== undefined) payload.featured = Boolean(payload.featured);
   if (payload.active !== undefined) payload.active = Boolean(payload.active);
   return payload;
@@ -122,6 +124,7 @@ export async function listAdminProducts(req, res, next) {
         subCategory: item.subCategory,
         priceEUR: item.priceEUR,
         priceINR: item.priceINR,
+        originalPriceINR: item.originalPriceINR || 0,
         thumbnailUrl: item.thumbnailUrl,
         pdfUrl: item.pdfUrl,
         featured: Boolean(item.featured),

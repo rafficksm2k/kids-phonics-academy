@@ -48,7 +48,7 @@ export const env = {
   },
   resendApiKey: process.env.RESEND_API_KEY || '',
   adminEmail: process.env.ADMIN_EMAIL || 'admin@example.com',
-  contactFrom: process.env.CONTACT_FROM_EMAIL || "Preethi's Playful Mind <noreply@example.com>",
+  contactFrom: process.env.CONTACT_FROM_EMAIL || "Preethi's Playful Minds <noreply@example.com>",
   facebookUrl: process.env.FACEBOOK_URL || '',
   instagramUrl: process.env.INSTAGRAM_URL || '',
   contactEmail: process.env.CONTACT_EMAIL || process.env.ADMIN_EMAIL || '',
