@@ -88,7 +88,7 @@ export default function CheckoutModal({ product, onClose }) {
         key: checkoutKey,
         amount: order.amount,
         currency: order.currency,
-        name: "Preethi's Playful Mind",
+        name: "Preethi's Playful Minds",
         description: order.productTitle,
         order_id: order.razorpayOrderId,
         prefill: { name: customerName, email: customerEmail },

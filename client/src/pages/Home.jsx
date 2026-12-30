@@ -126,7 +126,7 @@ export default function Home() {
           </h2>
           <div className="mt-4 space-y-3 text-slate-700">
             <p>
-              At Preethi's Playful Mind, we believe that learning should be engaging, enjoyable and
+              At Preethi's Playful Minds, we believe that learning should be engaging, enjoyable and
               free from pressure.
             </p>
             <p>
@@ -218,10 +218,8 @@ export default function Home() {
           Playful PDF workbooks
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base">
-          Print or use on a tablet. Every pack is built for brain training —
-          memory activities, concentration exercises, critical thinking and
-          cognitive development — so growing minds can practise a little every
-          day.
+          Print or use on a tablet. Each pack is filled with fun activities designed to encourage memory, concentration, critical thinking and 
+          problem-solving skills. Just a little practice every day makes learning fun!
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link

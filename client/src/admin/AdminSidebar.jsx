@@ -36,7 +36,7 @@ export default function AdminSidebar({ open, onClose, onLogout, username }) {
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
           <BrandMark className="h-10 w-10" />
           <div>
-            <p className="font-display text-lg leading-tight">Preethi's Playful Mind</p>
+            <p className="font-display text-lg leading-tight">Preethi's Playful Minds</p>
             <p className="text-xs text-slate-400">Admin</p>
           </div>
         </div>

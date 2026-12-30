@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import BrandMark from './BrandMark';
 import { useSiteSettings } from '../hooks/useSiteSettings';
-import defaultLogo from '../assets/images/logo.jpeg';
+import defaultLogo from '../assets/images/logo.jpg';
 
 const links = [
   { to: '/', label: 'Home' },
@@ -32,7 +32,7 @@ export default function Navbar() {
           )}
           <div className="min-w-0">
             <p className="truncate font-display text-base font-bold text-sky-700 sm:text-xl">
-              {settings.academyName || "Preethi's Playful Mind"}
+              {settings.academyName || "Preethi's Playful Minds"}
             </p>
             <p className="text-xs font-semibold text-mango">Think - Explore - Discover</p>
           </div>

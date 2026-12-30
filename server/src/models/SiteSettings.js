@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const siteSettingsSchema = new mongoose.Schema(
   {
-    academyName: { type: String, default: "Preethi's Playful Mind" },
+    academyName: { type: String, default: "Preethi's Playful Minds" },
     footerText: {
       type: String,
       default:

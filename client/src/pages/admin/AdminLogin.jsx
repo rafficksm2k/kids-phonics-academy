@@ -42,7 +42,7 @@ export default function AdminLogin() {
           <BrandMark />
           <div>
             <p className="font-display text-2xl text-slate-800">Admin login</p>
-            <p className="text-sm text-slate-500">Preethi's Playful Mind</p>
+            <p className="text-sm text-slate-500">Preethi's Playful Minds</p>
           </div>
         </div>
         <label className="block text-sm font-bold">

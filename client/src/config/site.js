@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  academyName: "Preethi's Playful Mind",
+  academyName: "Preethi's Playful Minds",
   footerText:
     'Playful PDF workbooks for brain training, memory activities, concentration exercises and cognitive development.',
   logoUrl: '',
@@ -13,7 +13,10 @@ export const SITE_CONFIG = {
 
 export function mergeSiteSettings(remote = {}) {
   return {
-    academyName: remote.academyName || SITE_CONFIG.academyName,
+    academyName:
+      remote.academyName === "Preethi's Playful Mind"
+        ? SITE_CONFIG.academyName
+        : remote.academyName || SITE_CONFIG.academyName,
     footerText: remote.footerText || SITE_CONFIG.footerText,
     logoUrl: remote.logoUrl || SITE_CONFIG.logoUrl,
     heroBannerUrl: remote.heroBannerUrl || SITE_CONFIG.heroBannerUrl,

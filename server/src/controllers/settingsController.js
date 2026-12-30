@@ -50,7 +50,10 @@ function toPublicSettings(doc) {
   const contactEmail = doc.contactEmail || env.contactEmail || '';
   const phoneNumber = doc.phoneNumber || '';
   return {
-    academyName: doc.academyName || "Preethi's Playful Mind",
+    academyName:
+      !doc.academyName || doc.academyName === "Preethi's Playful Mind"
+        ? "Preethi's Playful Minds"
+        : doc.academyName,
     footerText:
       doc.footerText ||
       'Playful PDF workbooks for brain training, memory activities, concentration exercises and cognitive development.',

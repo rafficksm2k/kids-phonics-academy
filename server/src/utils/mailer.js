@@ -96,13 +96,13 @@ ${date}`;
 export async function sendPurchaseEmail({ to, name, productTitle, downloadUrl }) {
   const text = `Hi ${name},
 
-Thank you for purchasing ${productTitle} from Preethi's Playful Mind.
+Thank you for purchasing ${productTitle} from Preethi's Playful Minds.
 
 Your secure download link (valid for 7 days):
 ${downloadUrl}
 
 Happy learning!
-Preethi's Playful Mind`;
+Preethi's Playful Minds`;
 
   return sendEmail({
     to,
