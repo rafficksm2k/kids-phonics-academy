@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function FileDropzone({ label, accept, hint, onFile, previewUrl, busy, onRemove }) {
+export default function FileDropzone({ label, accept, hint, onFile, previewUrl, busy, onRemove, previewClassName }) {
   const [drag, setDrag] = useState(false);
 
   function pick(file) {
@@ -29,7 +29,11 @@ export default function FileDropzone({ label, accept, hint, onFile, previewUrl, 
         previewUrl.toLowerCase().includes('.pdf') ? (
           <p className="mt-3 truncate text-xs text-sky-700">{previewUrl}</p>
         ) : (
-          <img src={previewUrl} alt="" className="mx-auto mt-3 h-24 rounded-xl object-cover" />
+          <img
+            src={previewUrl}
+            alt=""
+            className={`mx-auto mt-3 object-cover ${previewClassName || 'h-24 rounded-xl'}`}
+          />
         )
       ) : null}
       {previewUrl && onRemove ? (
