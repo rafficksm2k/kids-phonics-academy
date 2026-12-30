@@ -26,7 +26,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4">
         <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           {logoSrc ? (
-            <img src={logoSrc} alt="" className="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-md sm:h-12 sm:w-12" />
+            <img src={logoSrc} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover shadow-md sm:h-12 sm:w-12" />
           ) : (
             <BrandMark className="h-10 w-10 shrink-0 sm:h-12 sm:w-12" />
           )}

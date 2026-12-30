@@ -161,8 +161,9 @@ export default function AdminSettings() {
       <FileDropzone
         label="Logo"
         accept="image/*"
-        hint="Square logo works best"
+        hint="Square logo works best — it is shown as a circle"
         previewUrl={form.logoUrl}
+        previewClassName="h-24 w-24 rounded-full"
         busy={uploading === 'logo'}
         onFile={(file) => upload('logo', file)}
         onRemove={() => removeImage('logoUrl')}

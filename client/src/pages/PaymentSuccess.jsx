@@ -99,25 +99,14 @@ export default function PaymentSuccess() {
             <p className="mt-4 text-slate-700">
               {state.download.title} is ready.
               {files.length > 1
-                ? ` This offer pack includes ${files.length} PDFs. Download each one, or all at once.`
+                ? ` This offer pack includes ${files.length} PDFs in one ZIP file.`
                 : ' Downloads are tracked and the PDF is served after payment checks.'}
             </p>
             {files.length > 1 ? (
-              <div className="mt-5 grid gap-2">
-                {files.map((file) => (
-                  <a
-                    key={file.url}
-                    href={file.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-2xl bg-sky px-4 py-3 font-extrabold text-white"
-                  >
-                    Download {file.title || file.fileName}
-                  </a>
-                ))}
+              <div className="mt-5">
                 <a
                   href={`${apiBase()}/download/${encodeURIComponent(state.download.token || token)}?format=zip`}
-                  className="rounded-full bg-mango px-6 py-3 font-extrabold text-white"
+                  className="inline-block rounded-full bg-mango px-6 py-3 font-extrabold text-white"
                 >
                   Download all {files.length} PDFs (ZIP)
                 </a>
