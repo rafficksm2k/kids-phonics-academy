@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 pb-20 pt-5 sm:flex-row sm:items-center sm:pb-6 sm:pt-5">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 pb-20 pt-5">
           <p className="text-sm text-sky-100">© {year} {academy}. All rights reserved.</p>
           <SocialLinks
             className="justify-start"
