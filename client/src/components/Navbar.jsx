@@ -34,7 +34,7 @@ export default function Navbar() {
             <p className="truncate font-display text-base font-bold text-sky-700 sm:text-xl">
               {settings.academyName || "Preethi's Playful Minds"}
             </p>
-            <p className="text-xs font-semibold text-mango">Think - Explore - Discover</p>
+            {/* <p className="text-xs font-semibold text-mango">Think - Explore - Discover</p> */}
           </div>
         </Link>
         <nav className="hidden items-center gap-3 md:flex">

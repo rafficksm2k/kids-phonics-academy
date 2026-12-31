@@ -62,21 +62,26 @@ export default function ProductCard({ product, onPreview, onBuy, onFreeDownload 
             Download
           </button>
         ) : (
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => onPreview(product)}
-              className="rounded-2xl bg-sky px-3 py-2 font-bold text-white transition hover:brightness-110"
-            >
-              Preview
-            </button>
-            <button
-              type="button"
-              onClick={() => onBuy(product)}
-              className="rounded-2xl bg-mango px-3 py-2 font-bold text-white transition hover:brightness-110"
-            >
-              Buy Now
-            </button>
+          <div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => onPreview(product)}
+                className="rounded-2xl bg-sky px-3 py-2 font-bold text-white transition hover:brightness-110"
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                onClick={() => onBuy(product)}
+                className="rounded-2xl bg-mango px-3 py-2 font-bold text-white transition hover:brightness-110"
+              >
+                Buy Now
+              </button>
+            </div>
+            <p className="mt-2 text-center text-xs font-semibold text-slate-500">
+              These PDFs are available only in India for now. We will launch in other countries soon.
+            </p>
           </div>
         )}
       </div>
