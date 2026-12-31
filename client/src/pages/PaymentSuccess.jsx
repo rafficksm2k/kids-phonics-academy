@@ -120,6 +120,9 @@ export default function PaymentSuccess() {
                 Secure Download
               </button>
             )}
+            <p className="mt-3 text-sm font-semibold text-slate-500">
+              Note: An invoice will be sent soon to your email. Contact us if you face any issues.
+            </p>
           </>
         ) : null}
         {!state.loading && (state.download?.token || token) && !files.length ? (
