@@ -148,13 +148,14 @@ export default function CheckoutModal({ product, onClose }) {
   const locked = busy || verifying;
 
   return (
-    <div className="fixed inset-0 z-[200] grid place-items-center bg-slate-900/50 p-4">
+    <div className={`fixed inset-0 grid place-items-center p-4 ${verifying ? 'z-[300] bg-slate-900/70' : 'z-[200] bg-slate-900/50'}`}>
       <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
         {verifying ? (
           <div className="py-6 text-center">
-            <h3 className="font-display text-2xl text-sky-800">Payment received</h3>
+            <h3 className="font-display text-2xl text-sky-800">Please wait</h3>
             <p className="mt-3 font-semibold text-slate-600">
-              Preparing your secure download. Please wait — do not close this window.
+              Your PDF download is in process. Do not go back or click other links until the
+              download page is ready.
             </p>
           </div>
         ) : (

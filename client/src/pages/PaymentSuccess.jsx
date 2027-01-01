@@ -23,7 +23,7 @@ function openFiles(download) {
   });
 }
 
-async function fetchDownload(token, attempts = 3) {
+async function fetchDownload(token, attempts = 6) {
   let lastError;
   for (let i = 1; i <= attempts; i += 1) {
     try {
@@ -90,9 +90,24 @@ export default function PaymentSuccess() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
+      {state.loading ? (
+        <div
+          className="fixed inset-0 z-[300] grid place-items-center bg-slate-900/70 p-4"
+          role="alertdialog"
+          aria-busy="true"
+          aria-live="assertive"
+        >
+          <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl">
+            <h2 className="font-display text-3xl text-sky-800">Please wait</h2>
+            <p className="mt-4 font-semibold text-slate-700">
+              Your PDF download is in process. Do not go back or click other links until this page
+              is ready.
+            </p>
+          </div>
+        </div>
+      ) : null}
       <div className="rounded-3xl bg-white p-8 shadow-xl">
         <h1 className="font-display text-4xl text-leaf">Payment success</h1>
-        {state.loading ? <p className="mt-4">Confirming your order…</p> : null}
         {state.error ? <p className="mt-4 font-bold text-red-600">{state.error}</p> : null}
         {files.length ? (
           <>
@@ -134,9 +149,11 @@ export default function PaymentSuccess() {
             Try download again
           </button>
         ) : null}
-        <Link to="/resources" className="mt-6 block font-bold text-sky-700">
-          Back to resources
-        </Link>
+        {!state.loading ? (
+          <Link to="/resources" className="mt-6 block font-bold text-sky-700">
+            Back to resources
+          </Link>
+        ) : null}
       </div>
     </div>
   );
